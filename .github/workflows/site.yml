@@ -4,13 +4,20 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
   group: site-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  SETUP_GUIDE_URL: https://raw.githubusercontent.com/irimi-io/Irimi/main/SETUP.md
+  SERVED_SETUP_GUIDE_URL: https://irimi.io/setup.md
 
 jobs:
   test:
@@ -22,9 +29,28 @@ jobs:
           node-version: 22
       - run: npm test
 
+  setup-guide:
+    runs-on: ubuntu-latest
+    outputs:
+      has-changed: ${{ steps.compare.outputs.has-changed }}
+    steps:
+      - name: Fetch SETUP.md from the irimi repository
+        run: curl --fail --silent --show-error --location --output setup.md "$SETUP_GUIDE_URL"
+      - id: compare
+        name: Compare it with the copy irimi.io serves
+        run: |
+          if curl --fail --silent --location --output served.md "$SERVED_SETUP_GUIDE_URL" \
+            && cmp --silent setup.md served.md; then
+            echo "has-changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has-changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
   deploy:
-    if: github.event_name == 'push'
-    needs: test
+    if: >-
+      github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+      || (github.event_name == 'schedule' && needs.setup-guide.outputs.has-changed == 'true')
+    needs: [test, setup-guide]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -34,6 +60,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Add SETUP.md from the irimi repository as /setup.md
+        run: curl --fail --silent --show-error --location --output site/setup.md "$SETUP_GUIDE_URL"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site

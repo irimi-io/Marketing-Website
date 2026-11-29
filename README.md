@@ -25,6 +25,16 @@ Every push to `main` runs the tests, then publishes `site/` to GitHub Pages
 (`.github/workflows/site.yml`). One-time setup in the repository's Settings → Pages: set the source
 to **GitHub Actions** and the custom domain to `irimi.io`.
 
+## Setup guide
+
+`irimi.io/setup.md` is `SETUP.md` from the irimi repository, the guide a coding agent follows to
+set irimi up. It is not kept here: every deploy fetches it from irimi's `main`, and an hourly run
+redeploys when it has changed. To see it locally:
+
+```sh
+curl -o site/setup.md https://raw.githubusercontent.com/irimi-io/Irimi/main/SETUP.md
+```
+
 ## Email signups
 
 The form posts to a Google Apps Script web app that appends each signup to a Google Sheet. The
