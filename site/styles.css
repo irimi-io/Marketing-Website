@@ -264,7 +264,7 @@ h1 {
   grid-area: 1 / 1;
   display: grid;
   align-items: center;
-  font-size: 17px;
+  font-size: 18px;
   animation: settle-in 500ms var(--ease-out);
 }
 

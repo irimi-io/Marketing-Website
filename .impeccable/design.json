@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T20:22:59+00:00",
+  "title": "Design System: Irimi",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#0A0620",
+          "#231F44",
+          "#3F3A6B",
+          "#5D5896",
+          "#7D78C1",
+          "#9F9DDE",
+          "#C4C2FC",
+          "#ECEDFF"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "tonalRamp": [
+          "#0B081A",
+          "#25213B",
+          "#423C5F",
+          "#615A86",
+          "#827AAE",
+          "#A49ECD",
+          "#C8C3ED",
+          "#EEECFF"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Action Violet",
+        "tonalRamp": [
+          "#0C002C",
+          "#241656",
+          "#3F3184",
+          "#5D4DB5",
+          "#7D6CE7",
+          "#9E95FC",
+          "#C4C2FD",
+          "#EDEDFF"
+        ]
+      },
+      "action-pressed": {
+        "role": "primary",
+        "displayName": "Pressed Violet",
+        "tonalRamp": [
+          "#0B002E",
+          "#221559",
+          "#3D3087",
+          "#5A4DB9",
+          "#796BEB",
+          "#9B97FC",
+          "#C2C3FD",
+          "#ECEDFE"
+        ]
+      },
+      "field-rule": {
+        "role": "secondary",
+        "displayName": "Field Lavender",
+        "tonalRamp": [
+          "#0C0228",
+          "#251850",
+          "#42337C",
+          "#6050AA",
+          "#816EDA",
+          "#A295F5",
+          "#C6C1FE",
+          "#EDECFF"
+        ]
+      },
+      "braid-shadow": {
+        "role": "secondary",
+        "displayName": "Shadow Lavender",
+        "tonalRamp": [
+          "#0C061F",
+          "#261E42",
+          "#433969",
+          "#635693",
+          "#8476BE",
+          "#A69ADB",
+          "#CAC0F9",
+          "#EEECFF"
+        ]
+      },
+      "logo-lavender": {
+        "role": "secondary",
+        "displayName": "Logo Lavender",
+        "tonalRamp": [
+          "#0C002C",
+          "#251557",
+          "#413084",
+          "#5F4CB5",
+          "#7F6BE7",
+          "#A094FD",
+          "#C5C1FD",
+          "#EDECFF"
+        ]
+      },
+      "logo-pale": {
+        "role": "secondary",
+        "displayName": "Logo Pale",
+        "tonalRamp": [
+          "#0C0817",
+          "#262137",
+          "#433D59",
+          "#635B7F",
+          "#847BA6",
+          "#A69FC5",
+          "#CAC4E6",
+          "#EFECFF"
+        ]
+      },
+      "change": {
+        "role": "tertiary",
+        "displayName": "Change Pink",
+        "tonalRamp": [
+          "#1C000C",
+          "#480227",
+          "#780845",
+          "#AD0E66",
+          "#DE2E88",
+          "#FD69AA",
+          "#FFADCC",
+          "#FEE7EF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page headline only."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The lowercase wordmark."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "The subtitle, in Muted Ink."
+      },
+      "field": {
+        "displayName": "Field",
+        "purpose": "The email input."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "The waitlist button."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "The GitHub link and form errors."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-underline",
+        "value": "0 1px 0 #6A56D0",
+        "purpose": "Thickens the waitlist underline to 2px while the field has focus. The only shadow in the system."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Arrow slide, form fade and confirmation rise."
+      },
+      {
+        "name": "color-shift",
+        "value": "150ms",
+        "purpose": "Hover colour changes on links and the waitlist button; underline colour on focus."
+      },
+      {
+        "name": "arrow-slide",
+        "value": "translateX(4px) 200ms ease-out",
+        "purpose": "Waitlist arrow on hover."
+      },
+      {
+        "name": "form-fade",
+        "value": "opacity 300ms ease-out",
+        "purpose": "Waitlist form leaving on success."
+      },
+      {
+        "name": "settle-in",
+        "value": "translateY(6px) to 0, fade in, 500ms ease-out",
+        "purpose": "Confirmation message arriving. Off with reduced motion."
+      },
+      {
+        "name": "braid-lens",
+        "value": "140px radius, 140ms exponential ease, dots up to 1.35x size",
+        "purpose": "Cursor lens over the braid. Ignored for touch."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stacked",
+        "value": "1023px",
+        "purpose": "At and below: one centred column, braid as a full-width band below the text."
+      },
+      {
+        "name": "narrow",
+        "value": "760px",
+        "purpose": "At and below: tighter waitlist form (12px gap, 17px field)."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Waitlist Form",
+      "kind": "input",
+      "refersTo": "signup-field",
+      "description": "Email field and text button sharing one lavender underline; no box, no filled button.",
+      "html": "<form class=\"ds-signup\"><input class=\"ds-signup-field\" type=\"email\" placeholder=\"you@company.com\" aria-label=\"Email address\"><button class=\"ds-signup-action\" type=\"button\">Get early access<svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button></form>",
+      "css": ".ds-signup { display: flex; align-items: center; gap: 16px; max-width: 440px; border-bottom: 1px solid var(--field-rule, #8F7DEB); transition: border-color 150ms, box-shadow 150ms; } .ds-signup:focus-within { border-bottom-color: var(--action, #6A56D0); box-shadow: 0 1px 0 var(--action, #6A56D0); } .ds-signup-field { flex: 1 1 auto; min-width: 0; height: 52px; padding: 0 2px; border: 0; background: transparent; color: var(--ink, #3B3275); font: 400 18px \"Schibsted Grotesk\", system-ui, sans-serif; caret-color: var(--action, #6A56D0); outline: none; } .ds-signup-field::placeholder { color: var(--ink-muted, #6E6699); } .ds-signup-action { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 2px; border: 0; background: none; color: var(--action, #6A56D0); font: 500 16px \"Schibsted Grotesk\", system-ui, sans-serif; white-space: nowrap; cursor: pointer; transition: color 150ms; } .ds-signup-action:hover { color: var(--action-pressed, #5A46C4); } .ds-signup-action:focus-visible { outline: 2px solid var(--action, #6A56D0); outline-offset: 4px; border-radius: 4px; } .ds-arrow { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-signup-action:hover .ds-arrow { transform: translateX(4px); }"
+    },
+    {
+      "name": "Waitlist Confirmation",
+      "kind": "custom",
+      "refersTo": "signup-field",
+      "description": "Replaces the form on success, rising 6px into its place.",
+      "html": "<p class=\"ds-signup-joined\">You’re on the list.</p>",
+      "css": ".ds-signup-joined { margin: 0; display: flex; align-items: center; height: 53px; color: var(--ink, #3B3275); font: 400 17px/1.5 \"Schibsted Grotesk\", system-ui, sans-serif; animation: ds-settle-in 500ms cubic-bezier(0.16, 1, 0.3, 1); } @keyframes ds-settle-in { from { opacity: 0; transform: translateY(6px); } }"
+    },
+    {
+      "name": "Quiet Link",
+      "kind": "nav",
+      "refersTo": "quiet-link",
+      "description": "Muted masthead link (GitHub), Ink on hover.",
+      "html": "<a class=\"ds-quiet-link\" href=\"#\">GitHub</a>",
+      "css": ".ds-quiet-link { color: var(--ink-muted, #6E6699); font: 400 15px \"Schibsted Grotesk\", system-ui, sans-serif; text-decoration: none; border-radius: 4px; transition: color 150ms; } .ds-quiet-link:hover { color: var(--ink, #3B3275); } .ds-quiet-link:focus-visible { outline: 2px solid var(--action, #6A56D0); outline-offset: 4px; }"
+    },
+    {
+      "name": "Inline Link",
+      "kind": "custom",
+      "refersTo": "inline-link",
+      "description": "Underlined Action Violet link in running text.",
+      "html": "<a class=\"ds-inline-link\" href=\"#\">Back to Irimi</a>",
+      "css": ".ds-inline-link { color: var(--action, #6A56D0); font: 400 19px/1.55 \"Schibsted Grotesk\", system-ui, sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; border-radius: 4px; } .ds-inline-link:hover { color: var(--action-pressed, #5A46C4); } .ds-inline-link:focus-visible { outline: 2px solid var(--action, #6A56D0); outline-offset: 4px; }"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "wordmark",
+      "description": "Mark and lowercase wordmark linking home, GitHub link on the right.",
+      "html": "<header class=\"ds-masthead\"><a class=\"ds-wordmark\" href=\"#\"><svg class=\"ds-mark\" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><g transform=\"rotate(90 24 24)\"><rect x=\"13.5\" y=\"5.1\" width=\"9\" height=\"5\" rx=\"2.5\" fill=\"#7B66E3\"/><rect x=\"25.5\" y=\"5.1\" width=\"9\" height=\"5\" rx=\"2.5\" fill=\"#D3CAF9\"/><rect x=\"7.5\" y=\"13.3\" width=\"15\" height=\"5\" rx=\"2.5\" fill=\"#7B66E3\"/><rect x=\"25.5\" y=\"13.3\" width=\"15\" height=\"5\" rx=\"2.5\" fill=\"#D3CAF9\"/><rect x=\"16.5\" y=\"21.5\" width=\"6\" height=\"5\" rx=\"2.5\" fill=\"#7B66E3\"/><rect x=\"25.5\" y=\"21.5\" width=\"17\" height=\"5\" rx=\"2.5\" fill=\"#7B66E3\"/><rect x=\"6.5\" y=\"29.7\" width=\"16\" height=\"5\" rx=\"2.5\" fill=\"#7B66E3\"/><rect x=\"25.5\" y=\"29.7\" width=\"16\" height=\"5\" rx=\"2.5\" fill=\"#D3CAF9\"/><rect x=\"12.5\" y=\"37.9\" width=\"10\" height=\"5\" rx=\"2.5\" fill=\"#7B66E3\"/><rect x=\"25.5\" y=\"37.9\" width=\"9\" height=\"5\" rx=\"2.5\" fill=\"#D3CAF9\"/></g></svg>irimi</a><a class=\"ds-masthead-link\" href=\"#\">GitHub</a></header>",
+      "css": ".ds-masthead { display: flex; justify-content: space-between; align-items: center; padding: 28px 24px; background: var(--paper, #FFFFFF); font-family: \"Schibsted Grotesk\", system-ui, sans-serif; } .ds-wordmark { display: flex; align-items: center; gap: 8px; color: var(--ink, #3B3275); font-weight: 600; font-size: 24px; letter-spacing: -0.02em; line-height: 1; text-decoration: none; border-radius: 4px; } .ds-wordmark:focus-visible, .ds-masthead-link:focus-visible { outline: 2px solid var(--action, #6A56D0); outline-offset: 4px; } .ds-mark { width: 30px; height: 30px; } .ds-masthead-link { color: var(--ink-muted, #6E6699); font-size: 15px; text-decoration: none; border-radius: 4px; transition: color 150ms; } .ds-masthead-link:hover { color: var(--ink, #3B3275); }"
+    },
+    {
+      "name": "Headline and Subtitle",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "The hero text pair: medium-weight Display in Ink over Body in Muted Ink.",
+      "html": "<div class=\"ds-hero-copy\"><h1 class=\"ds-headline\">Test agent changes against real traffic</h1><p class=\"ds-summary\">Irimi replays your agent’s production runs against a new model, prompt or code, with every write faked, and shows you exactly what changed.</p></div>",
+      "css": ".ds-hero-copy { display: flex; flex-direction: column; gap: 28px; font-family: \"Schibsted Grotesk\", system-ui, sans-serif; } .ds-headline { margin: 0; color: var(--ink, #3B3275); font-weight: 500; font-size: clamp(42px, 5vw, 72px); line-height: 1; letter-spacing: -0.04em; text-wrap: balance; } .ds-summary { margin: 0; max-width: 36em; color: var(--ink-muted, #6E6699); font-size: 19px; line-height: 1.55; text-wrap: pretty; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Not chosen by the owner. Proposal only: \"Two strands, one change\" (the previous file's phrase).",
+    "overview": "A plain white page with lavender text and one moving picture. The text says what Irimi does and asks for an email. The braid shows it: two strands of dots twist together, and where one differs from the other it turns pink. Nothing else is on the page: no background grid or texture, no captions, labels or legends.",
+    "keyCharacteristics": [
+      "White page, lavender ink, no black anywhere.",
+      "One typeface, Schibsted Grotesk, at medium weight for the headline.",
+      "A waitlist form with no box and no filled button: a field and a text button over one underline.",
+      "Hot pink only on the braid's peel.",
+      "Flat: no shadows, no cards."
+    ],
+    "rules": [
+      {
+        "name": "The Pink Means Changed Rule",
+        "body": "Change Pink appears only on the braid's peel. Never on text, buttons, links, the logo or any other surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Black Rule",
+        "body": "Nothing is black. Ink is the darkest value.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Colour Logo Rule",
+        "body": "The mark uses white and lavender only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Name Rule",
+        "body": "\"Irimi\" is capitalised in running text and titles; only the wordmark is lowercase \"irimi\".",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "No kickers, eyebrows, captions or small labels around the headline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Page Rule",
+        "body": "The page is plain white. No background grid, gradient or texture.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the page white, with lavender text and the braid as the only picture.",
+      "Do keep the form to one underline, a field and a text button with an arrow.",
+      "Do keep the braid's pink stretch in line with the other troughs.",
+      "Do write \"Irimi\" in running text and lowercase \"irimi\" only in the wordmark."
+    ],
+    "donts": [
+      "Don't use Change Pink on text, buttons, links or the logo.",
+      "Don't use black.",
+      "Don't add a background grid, gradient or texture.",
+      "Don't add a filled or boxed button to the form.",
+      "Don't add eyebrows, captions, legends or scattered extra text.",
+      "Don't colour the logo in anything but white and lavender."
+    ]
+  }
+}
