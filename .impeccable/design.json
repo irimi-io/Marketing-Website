@@ -237,7 +237,7 @@
       "kind": "custom",
       "refersTo": "signup-field",
       "description": "Replaces the form on success, rising 6px into its place.",
-      "html": "<p class=\"ds-signup-joined\">You’re on the list.</p>",
+      "html": "<p class=\"ds-signup-joined\">Thanks. Look out for an email from us.</p>",
       "css": ".ds-signup-joined { margin: 0; display: flex; align-items: center; height: 53px; color: var(--ink, #3B3275); font: 400 17px/1.5 \"Schibsted Grotesk\", system-ui, sans-serif; animation: ds-settle-in 500ms cubic-bezier(0.16, 1, 0.3, 1); } @keyframes ds-settle-in { from { opacity: 0; transform: translateY(6px); } }"
     },
     {
