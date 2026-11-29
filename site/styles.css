@@ -1,0 +1,345 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #3B3275;
+  --ink-muted: #6E6699;
+  --field-rule: #8F7DEB;
+  --action: #6A56D0;
+  --action-pressed: #5A46C4;
+  --column: 1200px;
+  --gutter: max(24px, env(safe-area-inset-left, 0px));
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+  scrollbar-color: #D3CAF9 transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  margin: 0;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--action);
+  color: var(--paper);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.masthead {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 28px var(--gutter);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.mark {
+  width: 30px;
+  height: 30px;
+}
+
+.quiet-link {
+  font-size: 15px;
+  color: var(--ink-muted);
+  transition: color 150ms;
+}
+
+.quiet-link:hover {
+  color: var(--ink);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  width: 100%;
+  max-width: var(--column);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 40px 32px 96px 0;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(42px, 5vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.summary {
+  margin: 4px 0 0;
+  max-width: 36em;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.signup {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 440px;
+  margin-top: 6px;
+}
+
+.signup-form {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--field-rule);
+  transition: opacity 300ms var(--ease-out), visibility 0s linear 300ms, border-color 150ms, box-shadow 150ms;
+}
+
+.signup-form:focus-within {
+  border-bottom-color: var(--action);
+  box-shadow: 0 1px 0 var(--action);
+}
+
+.signup-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 52px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 400 18px "Schibsted Grotesk", system-ui, sans-serif;
+  caret-color: var(--action);
+  outline: none;
+}
+
+.signup-form input::placeholder {
+  color: var(--ink-muted);
+}
+
+.signup-form button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  height: 52px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--action);
+  font: 500 16px "Schibsted Grotesk", system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms;
+}
+
+.signup-form button:hover {
+  color: var(--action-pressed);
+}
+
+.button-text {
+  display: grid;
+  justify-items: end;
+}
+
+.button-text > span {
+  grid-area: 1 / 1;
+}
+
+.button-arrow {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 200ms var(--ease-out);
+}
+
+.signup-form button:hover .button-arrow {
+  transform: translateX(4px);
+}
+
+.button-busy-label,
+.signup-form[aria-busy="true"] .button-label {
+  visibility: hidden;
+}
+
+.signup-form[aria-busy="true"] .button-busy-label {
+  visibility: visible;
+}
+
+.signup-form[aria-busy="true"] button {
+  color: var(--action-pressed);
+  cursor: progress;
+}
+
+.signup-status {
+  position: absolute;
+  top: calc(100% + 12px);
+  width: 100%;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  outline: none;
+}
+
+.signup[data-state="joined"] .signup-form {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.signup[data-state="joined"] .signup-status {
+  position: static;
+  grid-area: 1 / 1;
+  display: grid;
+  align-items: center;
+  font-size: 17px;
+  animation: settle-in 500ms var(--ease-out);
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.braid {
+  --braid-layout: column;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  contain: size;
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 48px var(--gutter) 32px;
+    text-align: center;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  h1 {
+    font-size: clamp(38px, 7vw, 64px);
+  }
+
+  .summary {
+    margin-top: 0;
+    font-size: 18px;
+    text-wrap: balance;
+  }
+
+  .braid {
+    --braid-layout: band;
+    width: 100vw;
+    height: calc(150px + 10.5vw);
+    min-height: 0;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .signup-form {
+    gap: 12px;
+  }
+
+  .signup-form input {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signup[data-state="joined"] .signup-status {
+    animation: none;
+  }
+}
+
+.inline-link {
+  color: var(--action);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.inline-link:hover {
+  color: var(--action-pressed);
+}
