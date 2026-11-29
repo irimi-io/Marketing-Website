@@ -180,7 +180,7 @@ A text field and a text button sharing one underline.
 - **Hover:** the button turns Pressed Violet and the arrow slides 4px right (200ms).
 - **Focus:** while the field has focus the underline turns Action Violet and thickens to 2px. The button takes a 2px Action Violet outline, 4px offset.
 - **Busy:** the label becomes "Sending…" in the same width, in Pressed Violet.
-- **Result:** errors appear 12px below the line in Small type. On success the form fades out (300ms) and "You're on the list." rises 6px into its place (500ms).
+- **Result:** errors appear 12px below the line in Small type. On success the form fades out (300ms) and "Thanks. Look out for an email from us." rises 6px into its place (500ms).
 
 ### Links
 - **Quiet link:** Small type in Muted Ink, Ink on hover. Used for GitHub in the masthead.

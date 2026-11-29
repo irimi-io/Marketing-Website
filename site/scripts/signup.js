@@ -1,7 +1,7 @@
 const requestTimeoutMilliseconds = 10000;
 
 const messages = {
-  joined: 'You’re on the list.',
+  joined: 'Thanks. Look out for an email from us.',
   invalid_email: 'That email doesn’t look right.',
   failed: 'That didn’t go through. Try again.',
 };
