@@ -189,6 +189,14 @@ A text field and a text button sharing one underline.
 ### Navigation
 The masthead is the navigation: the mark and lowercase wordmark linking home, and the GitHub link.
 
+### Setup section
+Below the hero: "Set up Irimi" and one line on the left, a box on the right (stacked and centred below 1024px). Sections below the hero may use boxes and soft shadows; the hero stays flat.
+- **Box:** a pale lavender tint (#F6F3FF) with a hairline (#E4DDFB), rounded 24px.
+- **Tabs:** "With your agent" and "With pip" on a deeper tint; a white pill slides to the chosen tab (380ms). Arrow keys move between them.
+- **Agent tab:** four white step cards whose rings fill violet with a tick, one after another, when the section comes into view; then the prompt in a white card with a Copy button.
+- **Pip tab:** `pip install irimi` in the same card, and one line on `irimi-sdk`.
+- **Copy:** a tinted text button with a drawn icon; "Copied" with a check for 2s.
+
 ### Braid
 The signature. Two strands of small square dots twist around each other and drift slowly along their length: the run strand in Field Lavender, the shadow strand in Shadow Lavender. Both fade in and out over the first and last tenth. About 60% along, the shadow strand blends to Change Pink and back. The pink stretch sits at an ordinary trough of the twist, in line with the other troughs; it does not swing further out.
 

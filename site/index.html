@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="/styles.css">
 <script type="module" src="/scripts/braid.js"></script>
 <script type="module" src="/scripts/signup.js"></script>
+<script type="module" src="/scripts/setup.js"></script>
 </head>
 <body>
 <header class="masthead">
@@ -64,5 +65,47 @@
   </div>
   <canvas class="braid" aria-hidden="true"></canvas>
 </main>
+<section class="setup" aria-labelledby="setup-title">
+  <div class="setup-intro">
+    <h2 id="setup-title">Set up Irimi</h2>
+    <p class="setup-summary">Hand the setup to your coding agent, or install it yourself.</p>
+  </div>
+  <div class="setup-box">
+    <div class="setup-tabs" role="tablist" aria-label="How to set up Irimi">
+      <span class="setup-tab-indicator" aria-hidden="true"></span>
+      <button class="setup-tab" type="button" role="tab" id="setup-tab-agent" aria-controls="setup-panel-agent" aria-selected="true">With your agent</button>
+      <button class="setup-tab" type="button" role="tab" id="setup-tab-pip" aria-controls="setup-panel-pip" aria-selected="false" tabindex="-1">With pip</button>
+    </div>
+    <div class="setup-panel" role="tabpanel" id="setup-panel-agent" aria-labelledby="setup-tab-agent">
+      <ol class="setup-steps">
+        <li><span>Installs Irimi</span></li>
+        <li><span>Adds <span class="code-word">irimi.init()</span></span></li>
+        <li><span>Finds your workflows</span></li>
+        <li><span>Labels the calls Irimi can’t see</span></li>
+      </ol>
+      <div class="copy-line">
+        <p class="copy-text">Set up irimi in this project. Follow https://irimi.io/setup.md and ask me before each step.</p>
+        <button class="copy-button" type="button" aria-label="Copy the prompt">
+          <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 5.5v-.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h.5"/></svg>
+          <svg class="copied-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+      <p class="setup-note">Paste it into your coding agent from your project. It asks you before every step.</p>
+    </div>
+    <div class="setup-panel" role="tabpanel" id="setup-panel-pip" aria-labelledby="setup-tab-pip" hidden>
+      <div class="copy-line">
+        <p class="copy-text">pip install irimi</p>
+        <button class="copy-button" type="button" aria-label="Copy the install command">
+          <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 5.5v-.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h.5"/></svg>
+          <svg class="copied-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+      <p class="setup-note">The SDK, the irimi command and the server, on Python 3.12 or newer. For the SDK alone in a production app, <span class="code-word">pip install irimi-sdk</span>.</p>
+    </div>
+  </div>
+</section>
+<p class="copy-status visually-hidden" role="status"></p>
 </body>
 </html>
