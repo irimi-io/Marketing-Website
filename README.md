@@ -1,1 +1,43 @@
-# Marketing-Website
+# irimi.io
+
+The marketing site for [irimi](https://github.com/irimi-io/Irimi): static HTML, CSS and a little
+JavaScript in `site/`, with no build step.
+
+## Run it locally
+
+```sh
+python3 -m http.server 4173 --directory site
+```
+
+Then open http://127.0.0.1:4173.
+
+## Test
+
+```sh
+npm test
+```
+
+Uses Node's built-in test runner (Node 22 or later). There are no dependencies to install.
+
+## Deploy
+
+Every push to `main` runs the tests, then publishes `site/` to GitHub Pages
+(`.github/workflows/site.yml`). One-time setup in the repository's Settings → Pages: set the source
+to **GitHub Actions** and the custom domain to `irimi.io`.
+
+## Email signups
+
+The form posts to a Google Apps Script web app that appends each signup to a Google Sheet. The
+script is `sheet/Code.gs`.
+
+1. Create a Google Sheet. The script writes to its first tab: column A is the time, column B the
+   email.
+2. In the sheet, open **Extensions → Apps Script**, replace the contents of `Code.gs` with
+   `sheet/Code.gs`, and save.
+3. **Deploy → New deployment**, type **Web app**, execute as **Me**, access **Anyone**. Authorize
+   when asked.
+4. Copy the web app URL (it ends in `/exec`) into the `action` attribute of the form in
+   `site/index.html`.
+
+To change the script later, use **Deploy → Manage deployments → Edit → New version**, which keeps the
+same URL.
