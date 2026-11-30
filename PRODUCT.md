@@ -34,7 +34,7 @@ irimi replays real production runs, not hand-written cases, so it tests a change
 ## Capabilities and Constraints
 
 - v1 is open source (Apache-2.0) and self-run: SDK, server and CLI, installed with `pip install irimi`. The repo is github.com/irimi-io/Irimi.
-- `pip install irimi` installs the rebuild only once 0.2.0.dev1 is fully published; until then the site must not promise a working install line.
+- `pip install irimi` installs the rebuild: irimi 0.2.0 is on PyPI with `irimi-sdk` and `irimi-server`.
 - Coming, not built: a hosted platform with replay in CI on every PR that touches a workflow, and production runs replayed live on hosted branches such as staging with an LLM reading the diffs.
 - Python only today. Other language SDKs and no-code platforms are planned, not available.
 
