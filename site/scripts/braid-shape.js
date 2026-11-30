@@ -7,8 +7,8 @@ const dotsPerPixel = 2.8;
 const noPointer = { x: 0, y: 0, strength: 0 };
 
 const layouts = {
-  column: { from: [0.6, 0], to: [0.4, 1], radius: 62, scatter: 17, wavelength: 560, peel: 0.6 },
-  band: { radius: 40, scatter: 12, wavelength: 340, peel: 0.62 },
+  column: { from: [0.6, 0], to: [0.4, 1], radius: 62, scatter: 17, wavelength: 560, peel: 0.6, fade: 0.24 },
+  band: { radius: 40, scatter: 12, wavelength: 340, peel: 0.62, fade: 0.1 },
 };
 
 export function shapeFor(layout, width, height) {
@@ -25,6 +25,7 @@ export function shapeFor(layout, width, height) {
     scatter: settings.scatter,
     twist: (2 * Math.PI * length) / settings.wavelength,
     peel: settings.peel,
+    fade: settings.fade,
   };
 }
 
@@ -75,7 +76,7 @@ export function plotPoint(particle, strand, time, shape, pointer = noPointer) {
   const x = shape.x0 + shape.dx * along - shape.dy * offset;
   const y = shape.y0 + shape.dy * along + shape.dx * offset;
   const depth = (1 + side * Math.cos(phase)) / 2;
-  const visibility = visibilityAt(position);
+  const visibility = visibilityAt(position, shape.fade);
   const restingAlpha = visibility * Math.min(1, 0.62 + depth * 0.34 + peel * 0.2);
   const focus = pointer.strength * smoothStep(lensRadius, 0, Math.hypot(x - pointer.x, y - pointer.y));
   return {
@@ -92,8 +93,9 @@ function peelAt(position, shape) {
   return Math.exp(-distance * distance);
 }
 
-function visibilityAt(position) {
-  return smoothStep(0, 0.1, position) * (1 - smoothStep(0.9, 1, position));
+function visibilityAt(position, fade) {
+  const edge = smoothStep(0, fade, position) * (1 - smoothStep(1 - fade, 1, position));
+  return edge * edge;
 }
 
 function smoothStep(from, to, value) {

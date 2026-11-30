@@ -181,10 +181,10 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 
 ## Layout
 
-One 1200px column, centred, with a side gutter of at least 24px (more where the safe area needs it). The masthead and hero fill the first screen on desktop; below them come How it works, Get started (a full-width band), the closing panel and the footer.
+One 1200px column, centred, with a side gutter of at least 24px (more where the safe area needs it). On desktop the hero stops 140px short of the first screen (never under 560px), so the How it works heading shows at its bottom; below the hero come How it works, Get started (a full-width band), the closing panel and the footer.
 
 - **Masthead:** wordmark left, GitHub link right, 28px above and below.
-- **1024px and up:** the hero splits 1.25 to 0.75. The text column (headline, subtitle, form) sits left, left-aligned and vertically centred, 28px between items. The braid fills the right column, at least 560px tall, running near-vertically with a slight slant, and bleeds 160px past the hero into the empty top of How it works without moving it.
+- **1024px and up:** the hero splits 1.25 to 0.75. The text column (headline, subtitle, form) sits left, left-aligned and vertically centred, 28px between items. The braid fills the right column, at least 560px tall, running near-vertically with a slight slant, and bleeds 240px past the hero into the empty top of How it works without moving it.
 - **Below 1024px:** everything is centred in one column, 24px apart. The braid becomes a band below the text, the full viewport width, 150px + 10.5vw tall, tilted 6 degrees.
 - The form is at most 440px wide.
 - Pages without the braid (the 404) keep the masthead and the hero's text column.
@@ -240,7 +240,7 @@ Full-width Action Violet. "Stay up to date", one line in pale lavender, the wait
 On the same violet, under a faint white rule: the wordmark at 20px with the mark in white and Logo Pale, then GitHub and the licence in pale lavender.
 
 ### Braid
-The signature. Two strands of small square dots twist around each other and drift slowly along their length: the run strand in Field Lavender, the shadow strand in Shadow Lavender. Both fade in and out over the first and last tenth, and in the column the strands end at the frame's top and bottom edges so the fade finishes on screen instead of being cut off. About 60% along, the shadow strand blends to Change Pink and back. The pink stretch sits at an ordinary trough of the twist, in line with the other troughs; it does not swing further out.
+The signature. Two strands of small square dots twist around each other and drift slowly along their length: the run strand in Field Lavender, the shadow strand in Shadow Lavender. Both fade in and out at their ends, easing all the way to invisible: over the first and last quarter in the column (which starts and ends at the frame's top and bottom edges, so nothing is cut off) and the first and last tenth in the band. About 60% along, the shadow strand blends to Change Pink and back. The pink stretch sits at an ordinary trough of the twist, in line with the other troughs; it does not swing further out.
 
 A cursor lens enlarges and brightens dots within 140px of the pointer, easing in and out. Touch does not trigger it. The braid stops drawing off screen, and with reduced motion it draws one still frame that the lens can still light.
 

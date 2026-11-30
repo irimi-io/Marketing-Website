@@ -51,6 +51,21 @@ test('in the column the braid fades out before the top and bottom edges, so no d
   }
 });
 
+test('in the column the braid fades gradually, not just at the last moment', () => {
+  const height = 774;
+  const shape = shapeFor('column', 504, height);
+  const alphaNear = (y) => {
+    let closest = null;
+    for (let position = 0; position <= 1; position += 0.001) {
+      const dot = plotPoint(stillParticle(position), 'run', 0, shape);
+      if (!closest || Math.abs(dot.y - y) < Math.abs(closest.y - y)) closest = dot;
+    }
+    return closest.alpha;
+  };
+  assert.ok(alphaNear(height - 60) < alphaNear(height / 2) / 3);
+  assert.ok(alphaNear(60) < alphaNear(height / 2) / 3);
+});
+
 test('as a band the braid falls gently from left to right', () => {
   const shape = shapeFor('band', 390, 133);
   const period = (2 * Math.PI) / shape.twist;

@@ -146,7 +146,7 @@ button:focus-visible {
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  min-height: calc(100svh - var(--masthead-height));
+  min-height: max(560px, calc(100svh - var(--masthead-height) - 140px));
   width: 100%;
   max-width: var(--column);
   margin: 0 auto;
@@ -313,7 +313,7 @@ h1 {
 
 .braid {
   --braid-layout: column;
-  --braid-overhang: 160px;
+  --braid-overhang: 240px;
   display: block;
   align-self: start;
   width: 100%;
@@ -401,7 +401,7 @@ h2 {
   gap: 56px;
   max-width: var(--column);
   margin: 0 auto;
-  padding: 120px var(--gutter);
+  padding: 72px var(--gutter) 120px;
 }
 
 .section-heading {
