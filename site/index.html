@@ -21,30 +21,48 @@
 <link rel="stylesheet" href="/styles.css">
 <script type="module" src="/scripts/braid.js"></script>
 <script type="module" src="/scripts/signup.js"></script>
-<script type="module" src="/scripts/setup.js"></script>
+<script type="module" src="/scripts/copy-prompt.js"></script>
+<script type="module" src="/scripts/specks.js"></script>
 </head>
 <body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="bars-recorded" viewBox="0 0 48 48">
+    <g transform="rotate(90 24 24)" style="fill: var(--mark-strong, #7B66E3)">
+      <rect x="13.5" y="5.1" width="9" height="5" rx="2.5"/>
+      <rect x="7.5" y="13.3" width="15" height="5" rx="2.5"/>
+      <rect x="16.5" y="21.5" width="6" height="5" rx="2.5"/>
+      <rect x="6.5" y="29.7" width="16" height="5" rx="2.5"/>
+      <rect x="12.5" y="37.9" width="10" height="5" rx="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="bars-replayed" viewBox="0 0 48 48">
+    <g transform="rotate(90 24 24)" style="fill: var(--mark-soft, #D3CAF9)">
+      <rect x="25.5" y="5.1" width="9" height="5" rx="2.5"/>
+      <rect x="25.5" y="13.3" width="15" height="5" rx="2.5"/>
+      <rect x="25.5" y="21.5" width="6" height="5" rx="2.5"/>
+      <rect x="25.5" y="29.7" width="16" height="5" rx="2.5"/>
+      <rect x="25.5" y="37.9" width="10" height="5" rx="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="bars-changed" viewBox="0 0 48 48">
+    <g transform="rotate(90 24 24)">
+      <rect x="25.5" y="5.1" width="9" height="5" rx="2.5" style="fill: var(--mark-soft, #D3CAF9)"/>
+      <rect x="25.5" y="13.3" width="15" height="5" rx="2.5" style="fill: var(--mark-soft, #D3CAF9)"/>
+      <rect x="25.5" y="21.5" width="17" height="5" rx="2.5" style="fill: var(--mark-strong, #7B66E3)"/>
+      <rect x="25.5" y="29.7" width="16" height="5" rx="2.5" style="fill: var(--mark-soft, #D3CAF9)"/>
+      <rect x="25.5" y="37.9" width="9" height="5" rx="2.5" style="fill: var(--mark-soft, #D3CAF9)"/>
+    </g>
+  </symbol>
+</svg>
 <header class="masthead">
   <a class="wordmark" href="/">
-    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
-      <g transform="rotate(90 24 24)">
-        <rect x="13.5" y="5.1" width="9" height="5" rx="2.5" fill="#7B66E3"/>
-        <rect x="25.5" y="5.1" width="9" height="5" rx="2.5" fill="#D3CAF9"/>
-        <rect x="7.5" y="13.3" width="15" height="5" rx="2.5" fill="#7B66E3"/>
-        <rect x="25.5" y="13.3" width="15" height="5" rx="2.5" fill="#D3CAF9"/>
-        <rect x="16.5" y="21.5" width="6" height="5" rx="2.5" fill="#7B66E3"/>
-        <rect x="25.5" y="21.5" width="17" height="5" rx="2.5" fill="#7B66E3"/>
-        <rect x="6.5" y="29.7" width="16" height="5" rx="2.5" fill="#7B66E3"/>
-        <rect x="25.5" y="29.7" width="16" height="5" rx="2.5" fill="#D3CAF9"/>
-        <rect x="12.5" y="37.9" width="10" height="5" rx="2.5" fill="#7B66E3"/>
-        <rect x="25.5" y="37.9" width="9" height="5" rx="2.5" fill="#D3CAF9"/>
-      </g>
-    </svg>
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#bars-recorded"/><use href="#bars-changed"/></svg>
     irimi
   </a>
   <a class="quiet-link" href="https://github.com/irimi-io/Irimi">GitHub</a>
 </header>
-<main class="hero">
+<main>
+<section class="hero">
   <div class="hero-copy">
   <h1>Test agent changes against real traffic</h1>
   <p class="summary">Irimi replays your agent’s production runs against a new model, prompt or code, with every write faked, and shows you exactly what changed.</p>
@@ -64,48 +82,130 @@
   </div>
   </div>
   <canvas class="braid" aria-hidden="true"></canvas>
-</main>
-<section class="setup" aria-labelledby="setup-title">
-  <div class="setup-intro">
-    <h2 id="setup-title">Set up Irimi</h2>
-    <p class="setup-summary">Hand the setup to your coding agent, or install it yourself.</p>
+</section>
+
+<section class="how" aria-labelledby="how-title">
+  <div class="section-heading">
+    <h2 id="how-title">See what changes before your users do</h2>
+    <p>Record in production, replay on a branch, see what changed.</p>
   </div>
-  <div class="setup-box">
-    <div class="setup-tabs" role="tablist" aria-label="How to set up Irimi">
-      <span class="setup-tab-indicator" aria-hidden="true"></span>
-      <button class="setup-tab" type="button" role="tab" id="setup-tab-agent" aria-controls="setup-panel-agent" aria-selected="true">With your agent</button>
-      <button class="setup-tab" type="button" role="tab" id="setup-tab-pip" aria-controls="setup-panel-pip" aria-selected="false" tabindex="-1">With pip</button>
-    </div>
-    <div class="setup-panel" role="tabpanel" id="setup-panel-agent" aria-labelledby="setup-tab-agent">
-      <ol class="setup-steps">
-        <li><span>Installs Irimi</span></li>
-        <li><span>Adds <span class="code-word">irimi.init()</span></span></li>
-        <li><span>Finds your workflows</span></li>
-        <li><span>Labels the calls Irimi can’t see</span></li>
-      </ol>
-      <div class="copy-line">
-        <p class="copy-text">Set up irimi in this project. Follow https://irimi.io/setup.md and ask me before each step.</p>
-        <button class="copy-button" type="button" aria-label="Copy the prompt">
-          <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 5.5v-.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h.5"/></svg>
-          <svg class="copied-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-          <span class="copy-label">Copy</span>
-        </button>
+  <div class="flow">
+    <article class="flow-step">
+      <h3 class="flow-title"><svg class="flow-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#bars-recorded"/></svg>Record</h3>
+      <ul class="flow-items">
+        <li class="flow-item"><span class="cursor cursor-first" aria-hidden="true"></span>Refund request</li>
+        <li class="flow-item"><span class="cursor cursor-second" aria-hidden="true"></span>Support ticket</li>
+        <li class="flow-item"><span class="cursor cursor-third" aria-hidden="true"></span>Checkout</li>
+      </ul>
+      <p class="flow-note">Every call gets recorded and your users never notice a difference.</p>
+    </article>
+    <div class="flow-link" aria-hidden="true"><span class="flow-dot"></span><span class="flow-dot flow-dot-late"></span></div>
+    <article class="flow-step">
+      <h3 class="flow-title"><svg class="flow-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#bars-recorded"/><use href="#bars-replayed"/></svg>Replay
+        <span class="model" aria-hidden="true"><span class="model-before">gpt-4.1</span><span class="model-after">opus 5.5</span></span>
+      </h3>
+      <ul class="flow-items">
+        <li class="flow-item flow-item-replayed">
+          <span class="item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span>
+          <span class="item-name">Refund issued</span>
+          <span class="result" aria-hidden="true"><span class="result-pass result-still"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+        </li>
+        <li class="flow-item flow-item-replayed">
+          <span class="item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <span class="item-name">Email sent</span>
+          <span class="result" aria-hidden="true"><span class="result-fail"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="result-pass"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+        </li>
+        <li class="flow-item flow-item-replayed">
+          <span class="item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM8 11h8"/></svg></span>
+          <span class="item-name">Ticket updated</span>
+          <span class="result result-later" aria-hidden="true"><span class="result-fail"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="result-pass"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+        </li>
+      </ul>
+      <p class="flow-note">Writes are faked, so nothing ever gets out.</p>
+    </article>
+    <div class="flow-link" aria-hidden="true"><span class="flow-dot"></span><span class="flow-dot flow-dot-late"></span></div>
+    <article class="flow-step">
+      <h3 class="flow-title"><svg class="flow-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#bars-recorded"/><use href="#bars-changed"/></svg>Compare</h3>
+      <div class="diff" aria-hidden="true">
+        <span class="diff-line" style="--length: 70%"></span>
+        <span class="diff-line diff-line-changed"></span>
+        <span class="diff-line" style="--length: 56%"></span>
+        <span class="diff-line" style="--length: 78%"></span>
+        <span class="diff-line diff-line-changed"></span>
+        <span class="diff-line" style="--length: 64%"></span>
       </div>
-      <p class="setup-note">Paste it into your coding agent from your project. It asks you before every step.</p>
-    </div>
-    <div class="setup-panel" role="tabpanel" id="setup-panel-pip" aria-labelledby="setup-tab-pip" hidden>
-      <div class="copy-line">
-        <p class="copy-text">pip install irimi</p>
-        <button class="copy-button" type="button" aria-label="Copy the install command">
-          <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 5.5v-.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h.5"/></svg>
-          <svg class="copied-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-          <span class="copy-label">Copy</span>
-        </button>
-      </div>
-      <p class="setup-note">The SDK, the irimi command and the server, on Python 3.12 or newer. For the SDK alone in a production app, <span class="code-word">pip install irimi-sdk</span>.</p>
-    </div>
+      <p class="flow-note">Compare every call and see what changes.</p>
+    </article>
   </div>
 </section>
-<p class="copy-status visually-hidden" role="status"></p>
+
+<section class="setup" aria-labelledby="setup-title">
+  <div class="setup-inner">
+    <h2 id="setup-title">Get started</h2>
+    <p class="setup-lead">Paste this into your coding agent</p>
+    <div class="prompt">
+      <p class="prompt-text">Set up irimi with https://irimi.io/setup.md</p>
+      <button class="prompt-copy" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+        <span class="prompt-copy-label">Copy</span>
+      </button>
+    </div>
+    <p class="prompt-status visually-hidden" role="status"></p>
+    <p class="setup-alternative">Want to set it up yourself? Use <code>pip install irimi</code> or <a class="inline-link" href="/setup.md">read our setup guide</a></p>
+    <ol class="steps">
+      <li class="step step-first">
+        <span class="step-stop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM9 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M9 13h6M9 17h4"/></svg></span>
+        <span class="step-name">Paste the prompt</span>
+      </li>
+      <li class="step-link" aria-hidden="true"><span class="step-runner"></span></li>
+      <li class="step step-second">
+        <span class="step-stop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 10h8M8 13h5"/></svg></span>
+        <span class="step-name">Answer some questions</span>
+      </li>
+      <li class="step-link step-link-later" aria-hidden="true"><span class="step-runner"></span></li>
+      <li class="step step-third">
+        <span class="step-stop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg></span>
+        <span class="step-name">Try it out</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="closing-title">
+  <div class="closing-inner">
+    <div class="closing-copy">
+      <h2 id="closing-title">Stay up to date</h2>
+      <p class="closing-summary">We’ll reach out with new releases, early access, and personalized support.</p>
+      <div class="signup signup-on-violet">
+        <form class="signup-form" method="post" action="https://script.google.com/macros/s/AKfycbwKoT71WYsOoHq_hFGF6Gg-shvebc7vH3u5Tu51_YUvcFdDXFZ3EO1E2fnhxfRVuERMlg/exec">
+          <label class="visually-hidden" for="closing-email">Email address</label>
+          <input id="closing-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+          <button type="submit">
+            <span class="button-text">
+              <span class="button-label">Get early access</span>
+              <span class="button-busy-label" aria-hidden="true">Sending…</span>
+            </span>
+            <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <p class="signup-status" role="status" tabindex="-1"></p>
+      </div>
+      <p class="closing-contact">Want to give feedback or need a hand? <a href="mailto:henry@irimi.io">Send us an email!</a></p>
+    </div>
+    <div class="specks" aria-hidden="true"></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <a class="wordmark wordmark-small" href="/">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#bars-recorded"/><use href="#bars-changed"/></svg>
+    irimi
+  </a>
+  <div class="footer-links">
+    <a class="quiet-link" href="https://github.com/irimi-io/Irimi">GitHub</a>
+    <span>Apache-2.0</span>
+  </div>
+</footer>
 </body>
 </html>

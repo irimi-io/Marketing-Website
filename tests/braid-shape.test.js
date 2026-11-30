@@ -41,6 +41,31 @@ test('in the column the braid runs from the top of the page to the bottom', () =
   assert.ok(bottom.y - top.y > 774 * 0.7);
 });
 
+test('in the column the braid fades out before the top and bottom edges, so no dot is cut off', () => {
+  const height = 774;
+  const shape = shapeFor('column', 504, height);
+  for (let position = 0; position <= 1; position += 0.005) {
+    const dot = plotPoint(stillParticle(position), 'run', 0, shape);
+    const isNearEdge = dot.y < 12 || dot.y > height - 12;
+    if (isNearEdge) assert.ok(dot.alpha < 0.05, `dot at y=${dot.y.toFixed(0)} still has alpha ${dot.alpha.toFixed(2)}`);
+  }
+});
+
+test('in the column the braid fades gradually, not just at the last moment', () => {
+  const height = 774;
+  const shape = shapeFor('column', 504, height);
+  const alphaNear = (y) => {
+    let closest = null;
+    for (let position = 0; position <= 1; position += 0.001) {
+      const dot = plotPoint(stillParticle(position), 'run', 0, shape);
+      if (!closest || Math.abs(dot.y - y) < Math.abs(closest.y - y)) closest = dot;
+    }
+    return closest.alpha;
+  };
+  assert.ok(alphaNear(height - 60) < alphaNear(height / 2) / 3);
+  assert.ok(alphaNear(60) < alphaNear(height / 2) / 3);
+});
+
 test('as a band the braid falls gently from left to right', () => {
   const shape = shapeFor('band', 390, 133);
   const period = (2 * Math.PI) / shape.twist;

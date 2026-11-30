@@ -43,4 +43,4 @@ function connectSignup(signup) {
   });
 }
 
-connectSignup(document.querySelector('.signup'));
+document.querySelectorAll('.signup').forEach(connectSignup);

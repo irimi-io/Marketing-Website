@@ -1,6 +1,6 @@
 ---
 name: Irimi
-description: Shadow runs for AI agents. A white page, lavender type and a braid of two particle strands.
+description: Shadow runs for AI agents. A white hero with lavender type and a braid of two particle strands, then lavender boxes, a lavender band that fades in from white, and a violet closing section.
 colors:
   paper: "#FFFFFF"
   ink: "#3B3275"
@@ -12,6 +12,13 @@ colors:
   change: "#FF4FA3"
   logo-lavender: "#7B66E3"
   logo-pale: "#D3CAF9"
+  wash: "#F5F2FF"
+  wash-deep: "#EFEBFF"
+  hairline: "#E4DDFC"
+  pass: "#1F9D55"
+  fail: "#E5484D"
+  gold: "#E9B949"
+  gold-ink: "#4A3500"
 typography:
   display:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
@@ -53,6 +60,16 @@ typography:
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
+  section-heading:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(34px, 3.6vw, 48px)"
+    fontWeight: 500
+    lineHeight: 1.05
+    letterSpacing: "-0.035em"
+  code:
+    fontFamily: "Fira Code, ui-monospace, monospace"
+    fontSize: "15px"
+    fontWeight: 400
 rounded:
   focus: "4px"
 spacing:
@@ -93,14 +110,16 @@ components:
 
 **Creative North Star:** not chosen by the owner. Proposal only: "Two strands, one change" (the previous file's phrase).
 
-A plain white page with lavender text and one moving picture. The text says what Irimi does and asks for an email. The braid shows it: two strands of dots twist together, and where one differs from the other it turns pink. Nothing else is on the page: no background grid or texture, no captions, labels or legends.
+The first screen is a plain white page with lavender text and one moving picture. The text says what Irimi does and asks for an email. The braid shows it: two strands of dots twist together, and where one differs from the other it turns pink. No background grid or texture, no captions, labels or legends.
+
+Below the hero the page gets busier on purpose, because visitors do not stay long: boxes, small diagrams and short animations show how Irimi works, how to set it up, and ask again for an email.
 
 **Key Characteristics:**
 - White page, lavender ink, no black anywhere.
 - One typeface, Schibsted Grotesk, at medium weight for the headline.
 - A waitlist form with no box and no filled button: a field and a text button over one underline.
-- Hot pink only on the braid's peel.
-- Flat: no shadows, no cards.
+- Hot pink means "changed": the braid's peel and the changed lines in How it works.
+- The hero is flat. Below it come lavender boxes, a lavender band that fades in from white, and a violet closing section.
 
 ## Colors
 
@@ -116,25 +135,34 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 - **Logo Lavender** (`logo-lavender`) and **Logo Pale** (`logo-pale`): the two colours of the mark on white. In the favicon the mark is white on a Logo Lavender tile. Logo Pale also colours the scrollbar thumb.
 
 ### Tertiary
-- **Change Pink** (`change`): the stretch of the braid's shadow strand that peels, blended from Shadow Lavender in ten steps.
+- **Change Pink** (`change`): the stretch of the braid's shadow strand that peels, blended from Shadow Lavender in ten steps, and the changed lines in the Compare box.
+
+### Replay demo
+- **Gold** (`gold`, text `gold-ink`): the second model's pill in the Replay box.
+- **Pass Green** (`pass`) and **Fail Red** (`fail`): the check and cross marks in the Replay box. Used nowhere else.
+
+### Washes
+- **Wash** (`wash`): the How it works boxes and the Get started band.
+- **Deep Wash** (`wash-deep`): the tiles behind the Replay box's icons.
+- **Hairline** (`hairline`): box borders and the setup step rings.
 
 ### Neutral
-- **Paper** (`paper`): the page, the only background.
+- **Paper** (`paper`): the page background, the items inside boxes, the prompt box, and text and the mark on the violet closing section.
 - **Ink** (`ink`): the headline, the wordmark, field text and status messages. The darkest colour in the system.
 - **Muted Ink** (`ink-muted`): the subtitle, the placeholder and the GitHub link.
 
 ### Named Rules
-**The Pink Means Changed Rule.** Change Pink appears only on the braid's peel. Never on text, buttons, links, the logo or any other surface.
+**The Pink Means Changed Rule.** Change Pink marks only what changed: the braid's peel and the changed lines in the Compare box. Never on text, buttons, links or the logo.
 
 **The No Black Rule.** Nothing is black. Ink is the darkest value.
 
-**The Two-Colour Logo Rule.** The mark uses white and lavender only.
+**The Two-Colour Logo Rule.** The mark uses white and lavender only. In How it works it builds across the box titles: Record shows only the top bars (the recording), Replay adds the same bars mirrored below in Logo Pale (the replay), Compare shows the whole mark with its long Logo Lavender bar (the change).
 
 ## Typography
 
 **Display Font:** Schibsted Grotesk (with system-ui, sans-serif), self-hosted as a variable woff2 (weights 400 to 900, Latin and Latin Extended subsets).
 
-**Character:** one grotesque for everything; hierarchy comes from size and weight, not a second family.
+**Character:** one grotesque for everything; hierarchy comes from size and weight, not a second family. The one exception is the setup prompt and the `pip install irimi` chip, set in Fira Code (self-hosted, 400) so they read as something to paste.
 
 ### Hierarchy
 - **Display** (500, clamp(42px, 5vw, 72px), 1, -0.04em, balanced wrap): the page headline only. Below 1024px, clamp(38px, 7vw, 64px).
@@ -143,6 +171,8 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 - **Field** (400, 18px): the email input; 17px at 760px and below.
 - **Label** (500, 16px): the waitlist button.
 - **Small** (400, 15px, 1.5): the GitHub link and form errors. The success message is 17px.
+- **Section heading** (500, clamp(34px, 3.6vw, 48px), 1.05, -0.035em): How it works and Get started; Get started's heading is larger, clamp(44px, 5vw, 64px), and the closing section's is clamp(38px, 4vw, 52px).
+- **Code** (Fira Code 400, 15px; 14px below 640px): the setup prompt.
 
 ### Named Rules
 **The Name Rule.** "Irimi" is capitalised in running text and titles; only the wordmark is lowercase "irimi".
@@ -151,24 +181,28 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 
 ## Layout
 
-One 1200px column, centred, with a side gutter of at least 24px (more where the safe area needs it). The page fills the viewport height: a masthead row, then the hero.
+One 1200px column, centred, with a side gutter of at least 24px (more where the safe area needs it). On desktop the hero stops 32px short of the first screen (never under 560px), so How it works starts just below the fold; below the hero come How it works, Get started (a full-width band), the closing panel and the footer.
 
 - **Masthead:** wordmark left, GitHub link right, 28px above and below.
-- **1024px and up:** the hero splits 1.25 to 0.75. The text column (headline, subtitle, form) sits left, left-aligned and vertically centred, 28px between items. The braid fills the right column, at least 560px tall, running near-vertically with a slight slant.
+- **1024px and up:** the hero splits 1.25 to 0.75. The text column (headline, subtitle, form) sits left, left-aligned and vertically centred, 28px between items. The braid fills the right column, at least 560px tall, running near-vertically with a slight slant, and bleeds 240px past the hero into the empty top of How it works without moving it.
 - **Below 1024px:** everything is centred in one column, 24px apart. The braid becomes a band below the text, the full viewport width, 150px + 10.5vw tall, tilted 6 degrees.
 - The form is at most 440px wide.
 - Pages without the braid (the 404) keep the masthead and the hero's text column.
+- **How it works:** heading and one line, then three boxes in a row joined by short lines with travelling dots; below 900px the boxes stack and the lines turn vertical.
+- **Get started:** a Wash band across the full width, its content centred at most 880px wide.
+- **Closing:** a full-width Action Violet section, copy left and drifting dots right in the column; below 900px the dots are hidden. The footer sits on the same violet.
+- **Colour changes:** the Get started band fades in from white over 160px (96px below 640px), with nothing inside the fade. It meets the violet closing section with a straight edge.
 
 ## Elevation & Depth
 
-Flat. No shadows, cards or layers. The only depth is inside the braid: dots on the near side of the twist are larger and more opaque than dots behind.
+The hero is flat. The only depth there is inside the braid: dots on the near side of the twist are larger and more opaque than dots behind. Below the hero, boxes are tinted and bordered rather than shadowed.
 
 ### Named Rules
-**The Plain Page Rule.** The page is plain white. No background grid, gradient or texture.
+**The Plain Page Rule.** The hero is plain white. No background grid or texture anywhere; the only gradient is the white-to-lavender fade into Get started.
 
 ## Shapes
 
-Almost no shapes on the page: text, one underline and the braid's square dots. Focus outlines round to 4px. The mark is built from fully rounded bars; the favicon tile rounds at a quarter of its size.
+The hero has almost no shapes: text, one underline and the braid's square dots. Below it, boxes round to 20px and the prompt box to 18px. Focus outlines round to 4px. The mark is built from fully rounded bars; the favicon tile rounds at a quarter of its size.
 
 ## Components
 
@@ -189,31 +223,40 @@ A text field and a text button sharing one underline.
 ### Navigation
 The masthead is the navigation: the mark and lowercase wordmark linking home, and the GitHub link.
 
-### Setup section
-Below the hero: "Set up Irimi" and one line on the left, a box on the right (stacked and centred below 1024px). Sections below the hero may use boxes and soft shadows; the hero stays flat.
-- **Box:** a pale lavender tint (#F6F3FF) with a hairline (#E4DDFB), rounded 24px.
-- **Tabs:** "With your agent" and "With pip" on a deeper tint; a white pill slides to the chosen tab (380ms). Arrow keys move between them.
-- **Agent tab:** four white step cards whose rings fill violet with a tick, one after another, when the section comes into view; then the prompt in a white card with a Copy button.
-- **Pip tab:** `pip install irimi` in the same card, and one line on `irimi-sdk`.
-- **Copy:** a tinted text button with a drawn icon; "Copied" with a check for 2s.
+### How it works
+Three Wash boxes with a Hairline border: Record, Replay, Compare. Each has a title with its stage of the mark, a picture centred in the middle, and one Muted Ink line at the bottom.
+- **Record:** three white rows (Refund request, Support ticket, Checkout). A Logo Lavender dot steps down them, holds on the third for 3 seconds, and starts again.
+- **Replay:** three calls (Refund issued, Email sent, Ticket updated), each with a Deep Wash icon tile. A violet "gpt-4.1" pill and marks (one pass, two fails) give way to a gold "opus 5.5" pill, and the fails pop into passes one after another. 8-second loop.
+- **Compare:** six lines, two of them Change Pink, growing and shrinking.
+- **Between boxes:** a Logo Pale line with two Action Violet dots travelling along it.
+
+### Get started
+The Wash band. "Get started", a Muted Ink line, then the prompt in a white box at most 640px wide with a Hairline border: Fira Code text and a Copy text button (icon and label in Action Violet, "Copied" for 2 seconds). Below it, the `pip install irimi` chip and a link to the setup guide. At the bottom, three white step circles joined by dotted lines; a violet dot travels from the first to the second, pauses, then to the third, and each circle turns violet and pulses once as it arrives.
+
+### Closing section
+Full-width Action Violet. "Stay up to date", one line in pale lavender, the waitlist form in white, and an email link. Drifting square dots fill the right side, two of them Change Pink.
+
+### Footer
+On the same violet, under a faint white rule: the wordmark at 20px with the mark in white and Logo Pale, then GitHub and the licence in pale lavender.
 
 ### Braid
-The signature. Two strands of small square dots twist around each other and drift slowly along their length: the run strand in Field Lavender, the shadow strand in Shadow Lavender. Both fade in and out over the first and last tenth. About 60% along, the shadow strand blends to Change Pink and back. The pink stretch sits at an ordinary trough of the twist, in line with the other troughs; it does not swing further out.
+The signature. Two strands of small square dots twist around each other and drift slowly along their length: the run strand in Field Lavender, the shadow strand in Shadow Lavender. Both fade in and out at their ends, easing all the way to invisible: over the first and last quarter in the column (which starts and ends at the frame's top and bottom edges, so nothing is cut off) and the first and last tenth in the band. About 60% along, the shadow strand blends to Change Pink and back. The pink stretch sits at an ordinary trough of the twist, in line with the other troughs; it does not swing further out.
 
 A cursor lens enlarges and brightens dots within 140px of the pointer, easing in and out. Touch does not trigger it. The braid stops drawing off screen, and with reduced motion it draws one still frame that the lens can still light.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the page white, with lavender text and the braid as the only picture.
+- **Do** keep the hero white, with lavender text and the braid as its only picture.
 - **Do** keep the form to one underline, a field and a text button with an arrow.
 - **Do** keep the braid's pink stretch in line with the other troughs.
 - **Do** write "Irimi" in running text and lowercase "irimi" only in the wordmark.
 
 ### Don't:
-- **Don't** use Change Pink on text, buttons, links or the logo.
+- **Don't** use Change Pink on text, buttons, links or the logo, or for anything that did not change.
 - **Don't** use black.
-- **Don't** add a background grid, gradient or texture.
+- **Don't** add a background grid or texture, or a gradient other than the white-to-lavender fade into Get started.
 - **Don't** add a filled or boxed button to the form.
 - **Don't** add eyebrows, captions, legends or scattered extra text.
+- **Don't** imitate a terminal or command output.
 - **Don't** colour the logo in anything but white and lavender.
