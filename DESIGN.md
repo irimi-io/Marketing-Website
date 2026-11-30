@@ -132,7 +132,7 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 ### Secondary
 - **Field Lavender** (`field-rule`): the underline under the waitlist form, and the braid's run strand.
 - **Shadow Lavender** (`braid-shadow`): the braid's shadow strand.
-- **Logo Lavender** (`logo-lavender`) and **Logo Pale** (`logo-pale`): the two colours of the mark on white. In the favicon the mark is white on a Logo Lavender tile. Logo Pale also colours the scrollbar thumb.
+- **Logo Lavender** (`logo-lavender`) and **Logo Pale** (`logo-pale`): the two colours of the mark on white. The favicon is the mark as it appears on white; only the Apple touch icon puts it in white on a Logo Lavender tile. Logo Pale also colours the scrollbar thumb.
 
 ### Tertiary
 - **Change Pink** (`change`): the stretch of the braid's shadow strand that peels, blended from Shadow Lavender in ten steps, and the changed lines in the Compare box.
@@ -202,7 +202,7 @@ The hero is flat. The only depth there is inside the braid: dots on the near sid
 
 ## Shapes
 
-The hero has almost no shapes: text, one underline and the braid's square dots. Below it, boxes round to 20px and the prompt box to 18px. Focus outlines round to 4px. The mark is built from fully rounded bars; the favicon tile rounds at a quarter of its size.
+The hero has almost no shapes: text, one underline and the braid's square dots. Below it, boxes round to 20px and the prompt box to 18px. Focus outlines round to 4px. The mark is built from fully rounded bars; the Apple touch icon tile rounds at a quarter of its size.
 
 ## Components
 
