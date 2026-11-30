@@ -181,7 +181,7 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 
 ## Layout
 
-One 1200px column, centred, with a side gutter of at least 24px (more where the safe area needs it). On desktop the hero stops 140px short of the first screen (never under 560px), so the How it works heading shows at its bottom; below the hero come How it works, Get started (a full-width band), the closing panel and the footer.
+One 1200px column, centred, with a side gutter of at least 24px (more where the safe area needs it). On desktop the hero stops 32px short of the first screen (never under 560px), so How it works starts just below the fold; below the hero come How it works, Get started (a full-width band), the closing panel and the footer.
 
 - **Masthead:** wordmark left, GitHub link right, 28px above and below.
 - **1024px and up:** the hero splits 1.25 to 0.75. The text column (headline, subtitle, form) sits left, left-aligned and vertically centred, 28px between items. The braid fills the right column, at least 560px tall, running near-vertically with a slight slant, and bleeds 240px past the hero into the empty top of How it works without moving it.

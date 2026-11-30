@@ -146,7 +146,7 @@ button:focus-visible {
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  min-height: max(560px, calc(100svh - var(--masthead-height) - 140px));
+  min-height: max(560px, calc(100svh - var(--masthead-height) - 32px));
   width: 100%;
   max-width: var(--column);
   margin: 0 auto;
