@@ -24,6 +24,7 @@
 <script type="module" src="/scripts/copy-prompt.js"></script>
 <script type="module" src="/scripts/specks.js"></script>
 <script type="module" src="/scripts/services.js"></script>
+<script type="module" src="/scripts/launch-video.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "232a17dd2a2b4636851926bc1d42a392"}'></script>
 </head>
 <body>
@@ -84,6 +85,15 @@
   </div>
   </div>
   <canvas class="braid" aria-hidden="true"></canvas>
+</section>
+
+<section class="launch" aria-label="Launch video">
+  <div class="launch-frame">
+    <video class="launch-video" src="/launch.mp4" poster="/launch-poster.jpg" width="1920" height="1080" preload="none" playsinline controls></video>
+    <button class="launch-play" type="button" aria-label="Play the launch video" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+    </button>
+  </div>
 </section>
 
 <section class="how" aria-labelledby="how-title">
