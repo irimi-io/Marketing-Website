@@ -1,6 +1,6 @@
 ---
 name: Irimi
-description: Shadow runs for AI agents. A white hero with lavender type and a braid of two particle strands, then lavender boxes, a lavender band and a violet panel below it.
+description: Shadow runs for AI agents. A white hero with lavender type and a braid of two particle strands, then lavender boxes, a lavender band and a violet closing section below it, joined by soft gradients.
 colors:
   paper: "#FFFFFF"
   ink: "#3B3275"
@@ -68,7 +68,7 @@ typography:
     letterSpacing: "-0.035em"
   code:
     fontFamily: "Fira Code, ui-monospace, monospace"
-    fontSize: "17px"
+    fontSize: "15px"
     fontWeight: 400
 rounded:
   focus: "4px"
@@ -119,7 +119,7 @@ Below the hero the page gets busier on purpose, because visitors do not stay lon
 - One typeface, Schibsted Grotesk, at medium weight for the headline.
 - A waitlist form with no box and no filled button: a field and a text button over one underline.
 - Hot pink means "changed": the braid's peel and the changed lines in How it works.
-- The hero is flat. Sections below it use lavender boxes, a lavender band and a violet panel.
+- The hero is flat. Below it come lavender boxes, a lavender band and a violet closing section, each colour fading into the next.
 
 ## Colors
 
@@ -147,7 +147,7 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 - **Hairline** (`hairline`): box borders and the setup step rings.
 
 ### Neutral
-- **Paper** (`paper`): the page background, the items inside boxes, the prompt box and text on the violet panel.
+- **Paper** (`paper`): the page background, the items inside boxes, the prompt box, and text and the mark on the violet closing section.
 - **Ink** (`ink`): the headline, the wordmark, field text and status messages. The darkest colour in the system.
 - **Muted Ink** (`ink-muted`): the subtitle, the placeholder and the GitHub link.
 
@@ -172,7 +172,7 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 - **Label** (500, 16px): the waitlist button.
 - **Small** (400, 15px, 1.5): the GitHub link and form errors. The success message is 17px.
 - **Section heading** (500, clamp(34px, 3.6vw, 48px), 1.05, -0.035em): How it works and Get started; the closing panel's heading is clamp(38px, 4vw, 52px).
-- **Code** (Fira Code 400, 17px; 14px below 640px): the setup prompt.
+- **Code** (Fira Code 400, 15px; 14px below 640px): the setup prompt.
 
 ### Named Rules
 **The Name Rule.** "Irimi" is capitalised in running text and titles; only the wordmark is lowercase "irimi".
@@ -190,18 +190,19 @@ One 1200px column, centred, with a side gutter of at least 24px (more where the 
 - Pages without the braid (the 404) keep the masthead and the hero's text column.
 - **How it works:** heading and one line, then three boxes in a row joined by short lines with travelling dots; below 900px the boxes stack and the lines turn vertical.
 - **Get started:** a Wash band across the full width, its content centred at most 880px wide.
-- **Closing:** a violet panel in the column, copy left and drifting dots right; below 900px the dots are hidden.
+- **Closing:** a full-width Action Violet section, copy left and drifting dots right in the column; below 900px the dots are hidden. The footer sits on the same violet.
+- **Colour changes:** the Get started band fades in from white over 160px and out into Action Violet over 220px (96px and 140px below 640px). Nothing sits inside a fade.
 
 ## Elevation & Depth
 
 The hero is flat. The only depth there is inside the braid: dots on the near side of the twist are larger and more opaque than dots behind. Below the hero, boxes are tinted and bordered rather than shadowed.
 
 ### Named Rules
-**The Plain Page Rule.** The hero is plain white. No background grid, gradient or texture anywhere on the page.
+**The Plain Page Rule.** The hero is plain white. No background grid or texture anywhere; the only gradients are the fades between section colours.
 
 ## Shapes
 
-The hero has almost no shapes: text, one underline and the braid's square dots. Below it, boxes round to 20px, the prompt box to 18px and the closing panel to 36px. Focus outlines round to 4px. The mark is built from fully rounded bars; the favicon tile rounds at a quarter of its size.
+The hero has almost no shapes: text, one underline and the braid's square dots. Below it, boxes round to 20px and the prompt box to 18px. Focus outlines round to 4px. The mark is built from fully rounded bars; the favicon tile rounds at a quarter of its size.
 
 ## Components
 
@@ -225,18 +226,18 @@ The masthead is the navigation: the mark and lowercase wordmark linking home, an
 ### How it works
 Three Wash boxes with a Hairline border: Record, Replay, Compare. Each has a title with its stage of the mark, a picture centred in the middle, and one Muted Ink line at the bottom.
 - **Record:** three white rows (Refund request, Support ticket, Checkout). A Logo Lavender dot steps down them, holds on the third for 3 seconds, and starts again.
-- **Replay:** the same rows with a Deep Wash icon tile each. A violet "gpt-4.1" pill and marks (one pass, two fails) give way to a gold "opus 5.5" pill, and the fails pop into passes one after another. 8-second loop.
+- **Replay:** three calls (Refund issued, Email sent, Ticket updated), each with a Deep Wash icon tile. A violet "gpt-4.1" pill and marks (one pass, two fails) give way to a gold "opus 5.5" pill, and the fails pop into passes one after another. 8-second loop.
 - **Compare:** six lines, two of them Change Pink, growing and shrinking.
 - **Between boxes:** a Logo Pale line with two Action Violet dots travelling along it.
 
 ### Get started
-The Wash band. "Get started", a Muted Ink line, then the prompt in a white box with a Hairline border: Fira Code text and a Copy text button (icon and label in Action Violet, "Copied" for 2 seconds). Below it, the `pip install irimi` chip and a link to the setup guide. At the bottom, three white step circles joined by dotted lines; a violet dot travels from the first to the second, pauses, then to the third, and each circle turns violet and pulses once as it arrives.
+The Wash band. "Get started", a Muted Ink line, then the prompt in a white box at most 640px wide with a Hairline border: Fira Code text and a Copy text button (icon and label in Action Violet, "Copied" for 2 seconds). Below it, the `pip install irimi` chip and a link to the setup guide. At the bottom, three white step circles joined by dotted lines; a violet dot travels from the first to the second, pauses, then to the third, and each circle turns violet and pulses once as it arrives.
 
-### Closing panel
-An Action Violet panel. "Stay up to date", one line in pale lavender, the waitlist form in white, and an email link. Drifting square dots fill the right side, two of them Change Pink.
+### Closing section
+Full-width Action Violet. "Stay up to date", one line in pale lavender, the waitlist form in white, and an email link. Drifting square dots fill the right side, two of them Change Pink.
 
 ### Footer
-The wordmark at 20px, then GitHub and the licence in Muted Ink.
+On the same violet, under a faint white rule: the wordmark at 20px with the mark in white and Logo Pale, then GitHub and the licence in pale lavender.
 
 ### Braid
 The signature. Two strands of small square dots twist around each other and drift slowly along their length: the run strand in Field Lavender, the shadow strand in Shadow Lavender. Both fade in and out over the first and last tenth. About 60% along, the shadow strand blends to Change Pink and back. The pink stretch sits at an ordinary trough of the twist, in line with the other troughs; it does not swing further out.
@@ -254,7 +255,7 @@ A cursor lens enlarges and brightens dots within 140px of the pointer, easing in
 ### Don't:
 - **Don't** use Change Pink on text, buttons, links or the logo, or for anything that did not change.
 - **Don't** use black.
-- **Don't** add a background grid, gradient or texture.
+- **Don't** add a background grid or texture, or a gradient other than the fades between section colours.
 - **Don't** add a filled or boxed button to the form.
 - **Don't** add eyebrows, captions, legends or scattered extra text.
 - **Don't** imitate a terminal or command output.

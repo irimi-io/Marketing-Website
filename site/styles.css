@@ -696,8 +696,16 @@ h2 {
 }
 
 .setup {
-  padding: 112px var(--gutter);
-  background: var(--wash);
+  --fade-in: 160px;
+  --fade-out: 220px;
+  padding: calc(var(--fade-in) + 32px) var(--gutter) calc(var(--fade-out) + 48px);
+  background: linear-gradient(
+    to bottom,
+    var(--paper) 0,
+    var(--wash) var(--fade-in),
+    var(--wash) calc(100% - var(--fade-out)),
+    var(--action) 100%
+  );
 }
 
 .setup-inner {
@@ -719,9 +727,10 @@ h2 {
 .prompt {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   width: 100%;
-  padding: 10px 10px 10px 28px;
+  max-width: 640px;
+  padding: 6px 6px 6px 22px;
   border: 1px solid var(--hairline);
   border-radius: 18px;
   background: var(--paper);
@@ -733,7 +742,7 @@ h2 {
   min-width: 0;
   margin: 0;
   font-family: var(--code);
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1.5;
   overflow-wrap: break-word;
 }
@@ -743,7 +752,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 18px;
+  padding: 10px 14px;
   border: 0;
   border-radius: 12px;
   background: transparent;
@@ -901,30 +910,28 @@ h2 {
 }
 
 .closing {
-  max-width: var(--column);
-  margin: 0 auto;
-  padding: 96px var(--gutter) 40px;
-}
-
-.closing-panel {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 40px;
-  padding: 64px;
-  border-radius: 36px;
+  padding: 24px var(--gutter) 120px;
   background: var(--action);
   color: var(--paper);
 }
 
-.closing-panel ::selection {
+.closing-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 40px;
+  max-width: var(--column);
+  margin: 0 auto;
+}
+
+.closing ::selection,
+.footer ::selection {
   background: var(--paper);
   color: var(--action);
 }
 
-.closing-panel a:focus-visible,
-.closing-panel button:focus-visible {
+.closing a:focus-visible,
+.closing button:focus-visible,
+.footer a:focus-visible {
   outline-color: var(--paper);
 }
 
@@ -1024,15 +1031,29 @@ h2 {
 }
 
 .footer {
+  --mark-strong: var(--paper);
+  --mark-soft: var(--logo-pale);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  max-width: var(--column);
-  margin: 0 auto;
-  padding: 8px var(--gutter) 40px;
+  padding: 28px max(var(--gutter), calc((100% - var(--column)) / 2 + var(--gutter))) 40px;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  background: var(--action);
+  color: #E9E3FE;
   font-size: 15px;
-  color: var(--ink-muted);
+}
+
+.footer .wordmark {
+  color: var(--paper);
+}
+
+.footer .quiet-link {
+  color: #E9E3FE;
+}
+
+.footer .quiet-link:hover {
+  color: var(--paper);
 }
 
 .wordmark-small {
@@ -1077,10 +1098,12 @@ h2 {
     animation-name: travel-down;
   }
 
-  .closing-panel {
+  .closing-inner {
     grid-template-columns: minmax(0, 1fr);
-    padding: 48px 24px;
-    border-radius: 28px;
+  }
+
+  .closing {
+    padding-bottom: 88px;
   }
 
   .specks {
@@ -1090,7 +1113,8 @@ h2 {
 
 @media (max-width: 639px) {
   .setup {
-    padding-block: 88px;
+    --fade-in: 96px;
+    --fade-out: 140px;
   }
 
   .prompt {
