@@ -1,6 +1,6 @@
 ---
 name: Irimi
-description: Shadow runs for AI agents. A white hero with lavender type and a braid of two particle strands, then lavender boxes, a lavender band and a violet closing section below it, joined by soft gradients.
+description: Shadow runs for AI agents. A white hero with lavender type and a braid of two particle strands, then lavender boxes, a lavender band that fades in from white, and a violet closing section.
 colors:
   paper: "#FFFFFF"
   ink: "#3B3275"
@@ -119,7 +119,7 @@ Below the hero the page gets busier on purpose, because visitors do not stay lon
 - One typeface, Schibsted Grotesk, at medium weight for the headline.
 - A waitlist form with no box and no filled button: a field and a text button over one underline.
 - Hot pink means "changed": the braid's peel and the changed lines in How it works.
-- The hero is flat. Below it come lavender boxes, a lavender band and a violet closing section, each colour fading into the next.
+- The hero is flat. Below it come lavender boxes, a lavender band that fades in from white, and a violet closing section.
 
 ## Colors
 
@@ -191,14 +191,14 @@ One 1200px column, centred, with a side gutter of at least 24px (more where the 
 - **How it works:** heading and one line, then three boxes in a row joined by short lines with travelling dots; below 900px the boxes stack and the lines turn vertical.
 - **Get started:** a Wash band across the full width, its content centred at most 880px wide.
 - **Closing:** a full-width Action Violet section, copy left and drifting dots right in the column; below 900px the dots are hidden. The footer sits on the same violet.
-- **Colour changes:** the Get started band fades in from white over 160px and out into Action Violet over 220px (96px and 140px below 640px). Nothing sits inside a fade.
+- **Colour changes:** the Get started band fades in from white over 160px (96px below 640px), with nothing inside the fade. It meets the violet closing section with a straight edge.
 
 ## Elevation & Depth
 
 The hero is flat. The only depth there is inside the braid: dots on the near side of the twist are larger and more opaque than dots behind. Below the hero, boxes are tinted and bordered rather than shadowed.
 
 ### Named Rules
-**The Plain Page Rule.** The hero is plain white. No background grid or texture anywhere; the only gradients are the fades between section colours.
+**The Plain Page Rule.** The hero is plain white. No background grid or texture anywhere; the only gradient is the white-to-lavender fade into Get started.
 
 ## Shapes
 
@@ -255,7 +255,7 @@ A cursor lens enlarges and brightens dots within 140px of the pointer, easing in
 ### Don't:
 - **Don't** use Change Pink on text, buttons, links or the logo, or for anything that did not change.
 - **Don't** use black.
-- **Don't** add a background grid or texture, or a gradient other than the fades between section colours.
+- **Don't** add a background grid or texture, or a gradient other than the white-to-lavender fade into Get started.
 - **Don't** add a filled or boxed button to the form.
 - **Don't** add eyebrows, captions, legends or scattered extra text.
 - **Don't** imitate a terminal or command output.

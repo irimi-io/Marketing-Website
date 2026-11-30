@@ -697,15 +697,8 @@ h2 {
 
 .setup {
   --fade-in: 160px;
-  --fade-out: 220px;
-  padding: calc(var(--fade-in) + 32px) var(--gutter) calc(var(--fade-out) + 48px);
-  background: linear-gradient(
-    to bottom,
-    var(--paper) 0,
-    var(--wash) var(--fade-in),
-    var(--wash) calc(100% - var(--fade-out)),
-    var(--action) 100%
-  );
+  padding: calc(var(--fade-in) + 32px) var(--gutter) 112px;
+  background: linear-gradient(to bottom, var(--paper) 0, var(--wash) var(--fade-in));
 }
 
 .setup-inner {
@@ -910,7 +903,7 @@ h2 {
 }
 
 .closing {
-  padding: 24px var(--gutter) 120px;
+  padding: 112px var(--gutter) 120px;
   background: var(--action);
   color: var(--paper);
 }
@@ -1103,7 +1096,7 @@ h2 {
   }
 
   .closing {
-    padding-bottom: 88px;
+    padding-block: 88px;
   }
 
   .specks {
@@ -1114,7 +1107,7 @@ h2 {
 @media (max-width: 639px) {
   .setup {
     --fade-in: 96px;
-    --fade-out: 140px;
+    padding-bottom: 88px;
   }
 
   .prompt {
