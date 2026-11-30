@@ -7,7 +7,7 @@ const dotsPerPixel = 2.8;
 const noPointer = { x: 0, y: 0, strength: 0 };
 
 const layouts = {
-  column: { from: [0.6, -0.02], to: [0.4, 1.04], radius: 62, scatter: 17, wavelength: 560, peel: 0.6 },
+  column: { from: [0.6, 0], to: [0.4, 1], radius: 62, scatter: 17, wavelength: 560, peel: 0.6 },
   band: { radius: 40, scatter: 12, wavelength: 340, peel: 0.62 },
 };
 

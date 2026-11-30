@@ -313,11 +313,15 @@ h1 {
 
 .braid {
   --braid-layout: column;
+  --braid-overhang: 160px;
   display: block;
+  align-self: start;
   width: 100%;
-  height: 100%;
-  min-height: 560px;
+  height: calc(100% + var(--braid-overhang));
+  min-height: calc(560px + var(--braid-overhang));
+  margin-bottom: calc(-1 * var(--braid-overhang));
   contain: size;
+  pointer-events: none;
 }
 
 @media (max-width: 1023px) {
@@ -347,6 +351,7 @@ h1 {
 
   .braid {
     --braid-layout: band;
+    --braid-overhang: 0px;
     width: 100vw;
     height: calc(150px + 10.5vw);
     min-height: 0;
