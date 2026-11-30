@@ -23,6 +23,7 @@
 <script type="module" src="/scripts/signup.js"></script>
 <script type="module" src="/scripts/copy-prompt.js"></script>
 <script type="module" src="/scripts/specks.js"></script>
+<script type="module" src="/scripts/services.js"></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -136,6 +137,143 @@
       </div>
       <p class="flow-note">Compare every call and see what changes.</p>
     </article>
+  </div>
+</section>
+
+<section class="services" aria-labelledby="services-title">
+  <div class="section-heading">
+    <h2 id="services-title">Services we provide</h2>
+    <p>Use Irimi wherever you check a change before it ships.</p>
+  </div>
+  <div class="service-tabs" role="tablist" aria-label="Where to use Irimi">
+    <button class="service-tab" type="button" role="tab" id="service-tab-laptop" aria-controls="service-laptop" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>
+      On your laptop
+    </button>
+    <button class="service-tab" type="button" role="tab" id="service-tab-ci" aria-controls="service-ci" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V10a3 3 0 0 0-3-3h-4M13 4.5 10.5 7 13 9.5"/></svg>
+      In CI
+    </button>
+    <button class="service-tab" type="button" role="tab" id="service-tab-production" aria-controls="service-production" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg>
+      In production
+    </button>
+  </div>
+
+  <div class="service-panels">
+    <div class="service-panel" id="service-laptop" role="tabpanel" aria-labelledby="service-tab-laptop" tabindex="0">
+      <div class="service-copy">
+        <h3>Try a change against real traffic</h3>
+        <p>Swap a model, a prompt or some code on your branch. Replay last week's production requests against it and see every call that changes.</p>
+        <p class="service-tag">Free and open source</p>
+      </div>
+      <div class="service-diagram">
+        <div class="service-node">
+          <p class="service-node-title"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg></span>Production</p>
+          <p class="service-detail">Every request is recorded</p>
+        </div>
+        <div class="service-link" style="--order: 0" aria-hidden="true"><span class="service-dot"></span></div>
+        <div class="service-hosted">
+          <p class="service-hosted-label"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#bars-recorded"/><use href="#bars-changed"/></svg>Hosted by Irimi</p>
+          <div class="service-node">
+            <p class="service-node-title">Recordings</p>
+            <ul class="service-rows">
+              <li class="service-row">Refund request</li>
+              <li class="service-row">Support ticket</li>
+              <li class="service-row">Checkout</li>
+            </ul>
+          </div>
+        </div>
+        <div class="service-link" style="--order: 1" aria-hidden="true"><span class="service-dot"></span></div>
+        <div class="service-node">
+          <p class="service-node-title"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span>Your branch</p>
+          <p class="service-models"><del class="service-model">gpt-4.1</del><ins class="service-model service-model-new">opus 5.5</ins></p>
+        </div>
+        <div class="service-link" style="--order: 2" aria-hidden="true"><span class="service-dot"></span></div>
+        <div class="service-node">
+          <p class="service-node-title">What changed</p>
+          <div class="service-diff" aria-hidden="true">
+            <span style="--length: 72%; --order: 0"></span>
+            <span class="service-diff-changed" style="--length: 88%; --order: 1"></span>
+            <span style="--length: 58%; --order: 2"></span>
+            <span style="--length: 80%; --order: 3"></span>
+            <span class="service-diff-changed" style="--length: 46%; --order: 4"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-panel" id="service-ci" role="tabpanel" aria-labelledby="service-tab-ci" tabindex="0" hidden>
+      <div class="service-copy">
+        <h3>Catch regressions on every pull request</h3>
+        <p>Each pull request that touches your agent is replayed against your latest production requests. Set up custom checks run on Irimi, or get notified on any change.</p>
+        <p class="service-tag service-tag-early">Early access</p>
+      </div>
+      <div class="service-diagram">
+        <div class="service-node">
+          <p class="service-node-title"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V10a3 3 0 0 0-3-3h-4M13 4.5 10.5 7 13 9.5"/></svg></span>#142</p>
+          <p class="service-detail">Switch the refund agent to opus 5.5</p>
+        </div>
+        <div class="service-link" style="--order: 0" aria-hidden="true"><span class="service-dot"></span></div>
+        <div class="service-hosted">
+          <p class="service-hosted-label"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#bars-recorded"/><use href="#bars-changed"/></svg>Hosted by Irimi</p>
+          <div class="service-node">
+            <p class="service-node-title">50 recent requests</p>
+            <div class="service-cells" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="service-cell-changed"></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="service-cell-changed"></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+        <div class="service-link" style="--order: 1" aria-hidden="true"><span class="service-dot"></span></div>
+        <div class="service-node">
+          <p class="service-node-title">Irimi check</p>
+          <ul class="service-rows service-results">
+            <li><svg class="service-pass" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>48 unchanged</li>
+            <li><span class="service-changed" aria-hidden="true"></span>2 changed</li>
+          </ul>
+          <p class="service-status">Needs your review</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-panel" id="service-production" role="tabpanel" aria-labelledby="service-tab-production" tabindex="0" hidden>
+      <div class="service-copy">
+        <h3>Shadow production on a hosted branch</h3>
+        <p>Connect your repo and we keep a branch like staging running next to production. Every request production handles is replayed on it, and you hear when the two disagree.</p>
+        <p class="service-tag service-tag-early">Early access</p>
+      </div>
+      <div class="service-diagram">
+        <div class="service-node">
+          <p class="service-node-title"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg></span>Production</p>
+          <ul class="service-rows">
+            <li class="service-row">Refund request</li>
+            <li class="service-row">Support ticket</li>
+            <li class="service-row">Checkout</li>
+          </ul>
+        </div>
+        <div class="service-link" style="--order: 0" aria-hidden="true"><span class="service-dot"></span></div>
+        <div class="service-hosted">
+          <p class="service-hosted-label"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#bars-recorded"/><use href="#bars-changed"/></svg>Hosted by Irimi</p>
+          <div class="service-node">
+            <p class="service-node-title">Staging</p>
+            <ul class="service-rows">
+              <li class="service-row">Refund request<span class="service-changed"><span class="visually-hidden">differs</span></span></li>
+              <li class="service-row">Support ticket<svg class="service-pass" viewBox="0 0 24 24" role="img" aria-label="matches"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
+              <li class="service-row">Checkout<svg class="service-pass" viewBox="0 0 24 24" role="img" aria-label="matches"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
+            </ul>
+          </div>
+        </div>
+        <div class="service-link" style="--order: 1" aria-hidden="true"><span class="service-dot"></span></div>
+        <div class="service-node">
+          <p class="service-node-title"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span>Alert</p>
+          <p class="service-alert">Staging answered 3 refund requests differently today</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 

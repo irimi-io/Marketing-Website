@@ -135,14 +135,14 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 - **Logo Lavender** (`logo-lavender`) and **Logo Pale** (`logo-pale`): the two colours of the mark on white. The favicon is the mark as it appears on white; only the Apple touch icon puts it in white on a Logo Lavender tile. Logo Pale also colours the scrollbar thumb.
 
 ### Tertiary
-- **Change Pink** (`change`): the stretch of the braid's shadow strand that peels, blended from Shadow Lavender in ten steps, and the changed lines in the Compare box.
+- **Change Pink** (`change`): the stretch of the braid's shadow strand that peels, blended from Shadow Lavender in ten steps, the changed lines in the Compare box, and the changed requests, lines and dots in the Services diagrams.
 
 ### Replay demo
-- **Gold** (`gold`, text `gold-ink`): the second model's pill in the Replay box.
-- **Pass Green** (`pass`) and **Fail Red** (`fail`): the check and cross marks in the Replay box. Used nowhere else.
+- **Gold** (`gold`, text `gold-ink`): the second model's pill in the Replay box and in the Services laptop diagram.
+- **Pass Green** (`pass`) and **Fail Red** (`fail`): the check and cross marks in the Replay box; Pass Green also marks matching requests in the Services diagrams. Used nowhere else.
 
 ### Washes
-- **Wash** (`wash`): the How it works boxes and the Get started band.
+- **Wash** (`wash`): the How it works boxes, the Services tab bar and panels, and the Get started band.
 - **Deep Wash** (`wash-deep`): the tiles behind the Replay box's icons.
 - **Hairline** (`hairline`): box borders and the setup step rings.
 
@@ -152,7 +152,7 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 - **Muted Ink** (`ink-muted`): the subtitle, the placeholder and the GitHub link.
 
 ### Named Rules
-**The Pink Means Changed Rule.** Change Pink marks only what changed: the braid's peel and the changed lines in the Compare box. Never on text, buttons, links or the logo.
+**The Pink Means Changed Rule.** Change Pink marks only what changed: the braid's peel, the changed lines in the Compare box, and the changed requests in the Services diagrams. Never on text, buttons, links or the logo.
 
 **The No Black Rule.** Nothing is black. Ink is the darkest value.
 
@@ -181,7 +181,7 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 
 ## Layout
 
-One 1200px column, centred, with a side gutter of at least 24px (more where the safe area needs it). On desktop the hero stops 32px short of the first screen (never under 560px), so How it works starts just below the fold; below the hero come How it works, Get started (a full-width band), the closing panel and the footer.
+One 1200px column, centred, with a side gutter of at least 24px (more where the safe area needs it). On desktop the hero stops 32px short of the first screen (never under 560px), so How it works starts just below the fold; below the hero come How it works, Services, Get started (a full-width band), the closing panel and the footer.
 
 - **Masthead:** wordmark left, GitHub link right, 28px above and below.
 - **1024px and up:** the hero splits 1.25 to 0.75. The text column (headline, subtitle, form) sits left, left-aligned and vertically centred, 28px between items. The braid fills the right column, at least 560px tall, running near-vertically with a slight slant, and bleeds 240px past the hero into the empty top of How it works without moving it.
@@ -189,6 +189,7 @@ One 1200px column, centred, with a side gutter of at least 24px (more where the 
 - The form is at most 440px wide.
 - Pages without the braid (the 404) keep the masthead and the hero's text column.
 - **How it works:** heading and one line, then three boxes in a row joined by short lines with travelling dots; below 900px the boxes stack and the lines turn vertical.
+- **Services:** heading and one line, a tab bar, then one panel: copy left (at most 300px) and its diagram right; below 1100px the diagram drops under the copy, below 900px the diagram stacks vertically, and below 640px the tabs fill the width without icons.
 - **Get started:** a Wash band across the full width, its content centred at most 880px wide.
 - **Closing:** a full-width Action Violet section, copy left and drifting dots right in the column; below 900px the dots are hidden. The footer sits on the same violet.
 - **Colour changes:** the Get started band fades in from white over 160px (96px below 640px), with nothing inside the fade. It meets the violet closing section with a straight edge.
@@ -229,6 +230,15 @@ Three Wash boxes with a Hairline border: Record, Replay, Compare. Each has a tit
 - **Replay:** three calls (Refund issued, Email sent, Ticket updated), each with a Deep Wash icon tile. A violet "gpt-4.1" pill and marks (one pass, two fails) give way to a gold "opus 5.5" pill, and the fails pop into passes one after another. 8-second loop.
 - **Compare:** six lines, two of them Change Pink, growing and shrinking.
 - **Between boxes:** a Logo Pale line with two Action Violet dots travelling along it.
+
+### Services
+"Services we provide": three tabs (On your laptop, In CI, In production) over one Wash panel each. The tab bar is a Wash pill holding three text tabs with icons; the selected one is white with a Hairline border. Arrow keys, Home and End move between tabs.
+- **Panel:** an h3, one Muted Ink paragraph, and a tag: "Free and open source" (white) or "Early access" (Action Violet, white text), since the hosted services are not built yet.
+- **Diagram:** white nodes joined by Logo Pale lines. The part Irimi would host sits in a dashed Field Lavender box on Deep Wash, labelled "Hosted by Irimi" with the mark.
+- **Laptop:** Production → Recordings (hosted) → Your branch (gpt-4.1 struck out, opus 5.5 in Gold) → What changed (diff lines, two in Change Pink).
+- **CI:** pull request #142 → 50 recent requests as a 10 by 5 grid, two cells Change Pink (hosted) → Irimi check: 48 unchanged, 2 changed, needs your review.
+- **Production:** Production's three requests → Staging (hosted), one request marked changed, two matching → an alert.
+- **Motion:** plays once, when the panels first come into view, and again on each tab switch: a violet dot crosses each link in turn, the grid wipes in, the diff lines grow, and the pink marks pulse once. With reduced motion nothing moves.
 
 ### Get started
 The Wash band. "Get started", a Muted Ink line, then the prompt in a white box at most 640px wide with a Hairline border: Fira Code text and a Copy text button (icon and label in Action Violet, "Copied" for 2 seconds). Below it, the `pip install irimi` chip and a link to the setup guide. At the bottom, three white step circles joined by dotted lines; a violet dot travels from the first to the second, pauses, then to the third, and each circle turns violet and pulses once as it arrives.
