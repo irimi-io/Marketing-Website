@@ -171,7 +171,7 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 - **Field** (400, 18px): the email input; 17px at 760px and below.
 - **Label** (500, 16px): the waitlist button.
 - **Small** (400, 15px, 1.5): the GitHub link and form errors. The success message is 17px.
-- **Section heading** (500, clamp(34px, 3.6vw, 48px), 1.05, -0.035em): How it works and Get started; the closing panel's heading is clamp(38px, 4vw, 52px).
+- **Section heading** (500, clamp(34px, 3.6vw, 48px), 1.05, -0.035em): How it works and Get started; Get started's heading is larger, clamp(44px, 5vw, 64px), and the closing section's is clamp(38px, 4vw, 52px).
 - **Code** (Fira Code 400, 15px; 14px below 640px): the setup prompt.
 
 ### Named Rules

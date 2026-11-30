@@ -715,6 +715,11 @@ h2 {
   text-align: center;
 }
 
+.setup h2 {
+  font-size: clamp(44px, 5vw, 64px);
+  letter-spacing: -0.04em;
+}
+
 .setup-lead {
   margin: 40px 0 16px;
   font-size: 17px;
