@@ -211,7 +211,7 @@ The hero has almost no shapes: text, one underline and the braid's square dots. 
 A text field and a text button sharing one underline.
 - **Shape:** no box, no fill. A 1px Field Lavender underline runs under both.
 - **Field:** transparent, Ink text, Muted Ink placeholder, Action Violet caret, 52px tall.
-- **Button:** "Get early access" in Action Violet with an arrow, 8px apart.
+- **Button:** "Request early access" in Action Violet with an arrow, 8px apart.
 - **Hover:** the button turns Pressed Violet and the arrow slides 4px right (200ms).
 - **Focus:** while the field has focus the underline turns Action Violet and thickens to 2px. The button takes a 2px Action Violet outline, 4px offset.
 - **Busy:** the label becomes "Sending…" in the same width, in Pressed Violet.

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irimi · Launch video</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/scripts/signup.js"></script>
+<script type="module" src="/scripts/launch-video.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "232a17dd2a2b4636851926bc1d42a392"}'></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="wordmark" href="/">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+      <g transform="rotate(90 24 24)">
+        <rect x="13.5" y="5.1" width="9" height="5" rx="2.5" fill="#7B66E3"/>
+        <rect x="25.5" y="5.1" width="9" height="5" rx="2.5" fill="#D3CAF9"/>
+        <rect x="7.5" y="13.3" width="15" height="5" rx="2.5" fill="#7B66E3"/>
+        <rect x="25.5" y="13.3" width="15" height="5" rx="2.5" fill="#D3CAF9"/>
+        <rect x="16.5" y="21.5" width="6" height="5" rx="2.5" fill="#7B66E3"/>
+        <rect x="25.5" y="21.5" width="17" height="5" rx="2.5" fill="#7B66E3"/>
+        <rect x="6.5" y="29.7" width="16" height="5" rx="2.5" fill="#7B66E3"/>
+        <rect x="25.5" y="29.7" width="16" height="5" rx="2.5" fill="#D3CAF9"/>
+        <rect x="12.5" y="37.9" width="10" height="5" rx="2.5" fill="#7B66E3"/>
+        <rect x="25.5" y="37.9" width="9" height="5" rx="2.5" fill="#D3CAF9"/>
+      </g>
+    </svg>
+    irimi
+  </a>
+  <a class="quiet-link" href="https://github.com/irimi-io/Irimi">GitHub</a>
+</header>
+<main class="launch">
+  <div class="launch-hero">
+    <h1 class="launch-name">
+      <svg class="launch-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(90 24 24)">
+          <rect x="13.5" y="5.1" width="9" height="5" rx="2.5" fill="#7B66E3"/>
+          <rect x="25.5" y="5.1" width="9" height="5" rx="2.5" fill="#D3CAF9"/>
+          <rect x="7.5" y="13.3" width="15" height="5" rx="2.5" fill="#7B66E3"/>
+          <rect x="25.5" y="13.3" width="15" height="5" rx="2.5" fill="#D3CAF9"/>
+          <rect x="16.5" y="21.5" width="6" height="5" rx="2.5" fill="#7B66E3"/>
+          <rect x="25.5" y="21.5" width="17" height="5" rx="2.5" fill="#7B66E3"/>
+          <rect x="6.5" y="29.7" width="16" height="5" rx="2.5" fill="#7B66E3"/>
+          <rect x="25.5" y="29.7" width="16" height="5" rx="2.5" fill="#D3CAF9"/>
+          <rect x="12.5" y="37.9" width="10" height="5" rx="2.5" fill="#7B66E3"/>
+          <rect x="25.5" y="37.9" width="9" height="5" rx="2.5" fill="#D3CAF9"/>
+        </g>
+      </svg>
+      Irimi
+    </h1>
+    <p class="launch-tagline">Test agent changes against real traffic</p>
+  </div>
+  <div class="launch-frame">
+    <video class="launch-video" src="/launch.mp4" poster="/launch-poster.jpg" width="1920" height="1080" preload="auto" muted playsinline controls></video>
+  </div>
+  <div class="launch-actions">
+    <div class="signup">
+      <form class="signup-form" method="post" action="https://script.google.com/macros/s/AKfycbwKoT71WYsOoHq_hFGF6Gg-shvebc7vH3u5Tu51_YUvcFdDXFZ3EO1E2fnhxfRVuERMlg/exec">
+        <label class="visually-hidden" for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+        <button type="submit">
+          <span class="button-text">
+            <span class="button-label">Request early access</span>
+            <span class="button-busy-label" aria-hidden="true">Sending…</span>
+          </span>
+          <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <p class="signup-status" role="status" tabindex="-1"></p>
+    </div>
+    <a class="inline-link" href="/">Learn more</a>
+  </div>
+</main>
+</body>
+</html>

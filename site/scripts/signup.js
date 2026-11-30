@@ -6,11 +6,18 @@ const messages = {
   failed: 'That didn’t go through. Try again.',
 };
 
+function readSignup(form) {
+  const signup = new URLSearchParams(new FormData(form));
+  const reference = new URLSearchParams(window.location.search).get('ref');
+  if (reference) signup.set('ref', reference);
+  return signup;
+}
+
 async function sendSignup(form) {
   try {
     const response = await fetch(form.action, {
       method: 'POST',
-      body: new URLSearchParams(new FormData(form)),
+      body: readSignup(form),
       signal: AbortSignal.timeout(requestTimeoutMilliseconds),
     });
     const reply = await response.json();
