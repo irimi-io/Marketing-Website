@@ -41,7 +41,8 @@ The form posts to a Google Apps Script web app that appends each signup to a Goo
 script is `sheet/Code.gs`.
 
 1. Create a Google Sheet. The script writes to its first tab: column A is the time, column B the
-   email.
+   email, column C the `ref` code from the link the visitor came in on (empty if none). Email
+   someone `irimi.io/launch?ref=<code>` to see which signups came from their link.
 2. In the sheet, open **Extensions → Apps Script**, replace the contents of `Code.gs` with
    `sheet/Code.gs`, and save.
 3. **Deploy → New deployment**, type **Web app**, execute as **Me**, access **Anyone**. Authorize

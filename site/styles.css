@@ -375,6 +375,81 @@ h1 {
   }
 }
 
+.launch {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: calc(1000px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 24px var(--gutter) 120px;
+}
+
+.launch-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 32px 0 8px;
+  text-align: center;
+}
+
+.launch-name {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.launch-mark {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.launch-tagline {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink-muted);
+  text-wrap: balance;
+}
+
+.launch-frame {
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  background: var(--wash);
+  box-shadow: 0 24px 64px -24px rgb(59 50 117 / 0.22);
+}
+
+.launch-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.launch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px 48px;
+}
+
+.launch-actions .signup {
+  margin-top: 0;
+}
+
+@media (max-width: 1023px) {
+  .launch-frame {
+    border-radius: 14px;
+  }
+}
+
 .inline-link {
   color: var(--action);
   text-decoration: underline;
