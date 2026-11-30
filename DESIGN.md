@@ -181,13 +181,14 @@ A white page with every other colour drawn from one lavender-violet hue, plus a 
 
 ## Layout
 
-One 1200px column, centred, with a side gutter of at least 24px (more where the safe area needs it). On desktop the hero stops 32px short of the first screen (never under 560px), so How it works starts just below the fold; below the hero come How it works, Services, Get started (a full-width band), the closing panel and the footer.
+One 1200px column, centred, with a side gutter of at least 24px (more where the safe area needs it). On desktop the hero stops 32px short of the first screen (never under 560px), so the launch video starts just below the fold; below the hero come the launch video, How it works, Services, Get started (a full-width band), the closing panel and the footer.
 
 - **Masthead:** wordmark left, GitHub link right, 28px above and below.
-- **1024px and up:** the hero splits 1.25 to 0.75. The text column (headline, subtitle, form) sits left, left-aligned and vertically centred, 28px between items. The braid fills the right column, at least 560px tall, running near-vertically with a slight slant, and bleeds 240px past the hero into the empty top of How it works without moving it.
+- **1024px and up:** the hero splits 1.25 to 0.75. The text column (headline, subtitle, form) sits left, left-aligned and vertically centred, 28px between items. The braid fills the right column, at least 560px tall, running near-vertically with a slight slant, and bleeds 240px past the hero beside the launch video without moving it.
 - **Below 1024px:** everything is centred in one column, 24px apart. The braid becomes a band below the text, the full viewport width, 150px + 10.5vw tall, tilted 6 degrees.
 - The form is at most 440px wide.
 - Pages without the braid (the 404) keep the masthead and the hero's text column.
+- **Launch video:** in the hero's left column on desktop, under the text, so the braid fades out beside it; full width below 1024px.
 - **How it works:** heading and one line, then three boxes in a row joined by short lines with travelling dots; below 900px the boxes stack and the lines turn vertical.
 - **Services:** heading and one line, a tab bar, then one panel: copy left (at most 300px) and its diagram right; below 1100px the diagram drops under the copy, below 900px the diagram stacks vertically, and below 640px the tabs fill the width without icons.
 - **Get started:** a Wash band across the full width, its content centred at most 880px wide.
@@ -239,6 +240,9 @@ Three Wash boxes with a Hairline border: Record, Replay, Compare. Each has a tit
 - **CI:** pull request #142 → 50 recent requests as a 10 by 5 grid, two cells Change Pink (hosted) → Irimi check: 48 unchanged, 2 changed, needs your review.
 - **Production:** Production's three requests → Staging (hosted), one request marked changed, two matching → an alert.
 - **Motion:** plays once, when the panels first come into view, and again on each tab switch: a violet dot crosses each link in turn, the grid wipes in, the diff lines grow, and the pink marks pulse once. With reduced motion nothing moves.
+
+### Launch video
+The launch video in a Wash frame with a Hairline border, 20px radius (14px below 1024px) and a soft violet shadow, with no heading or caption. The poster is the frame where Irimi finds the problem. A round Action Violet play button sits in the middle (Pressed Violet and slightly larger on hover); clicking it plays the video with sound and hands over to the browser's own controls. It never autoplays or loops. Without JavaScript the browser's controls show from the start.
 
 ### Get started
 The Wash band. "Get started", a Muted Ink line, then the prompt in a white box at most 640px wide with a Hairline border: Fira Code text and a Copy text button (icon and label in Action Violet, "Copied" for 2 seconds). Below it, the `pip install irimi` chip and a link to the setup guide. At the bottom, three white step circles joined by dotted lines; a violet dot travels from the first to the second, pauses, then to the third, and each circle turns violet and pulses once as it arrives.
