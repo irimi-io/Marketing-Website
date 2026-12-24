@@ -33,6 +33,9 @@ Every push to `main` runs the tests, then publishes `site/` to GitHub Pages
 (`.github/workflows/site.yml`). One-time setup in the repository's Settings → Pages: set the source
 to **GitHub Actions** and the custom domain to `irimi.io`.
 
+Browsers keep files from GitHub Pages for ten minutes. The deploy adds the commit to the address of every
+style and script a page loads, so a returning visitor never sees a new page with old styles.
+
 ## Setup guide
 
 `irimi.io/setup.md` is `SETUP.md` from the irimi repository, the guide a coding agent follows to
