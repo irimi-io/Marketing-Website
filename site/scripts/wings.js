@@ -219,7 +219,7 @@ function start(canvas) {
   new IntersectionObserver((entries) => {
     isOnScreen = entries.at(-1).isIntersecting;
     run();
-  }).observe(canvas);
+  }, { rootMargin: '-1px' }).observe(canvas); // touching the screen's edge, as after the Essay link, is not on screen
   resize();
 }
 
