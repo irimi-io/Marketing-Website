@@ -7,6 +7,10 @@ The homepage follows the browser's light or dark setting until a visitor uses th
 (`site/scripts/theme.js`). Its wings are drawn with WebGL (`site/scripts/wings.js`); where that is
 not available, `wings-light.webp` or `wings-dark.webp` shows instead.
 
+The essay sits below the landing screen, and the two fade into each other as the page scrolls
+(`site/scripts/fade.js`). The privacy policy at `/privacy/` describes what the site collects: update it
+when sign-ups, analytics or hosting change.
+
 ## Run it locally
 
 ```sh

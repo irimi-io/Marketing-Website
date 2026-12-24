@@ -25,15 +25,11 @@
 
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 100vh;
-  min-height: max(100svh, 560px);
   margin: 0;
-  padding: clamp(20px, 2.8vw, 36px);
   background: var(--ground);
   color: var(--ink);
   font: 400 20px/1.4 'STIX Two Text', 'Times New Roman', serif;
@@ -46,12 +42,23 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .actions > a:hover, .signup-open:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: max(100svh, 560px);
+  padding: clamp(20px, 2.8vw, 36px);
+}
+
 .wings { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wings.is-still { background: url('/wings-light.webp') center 35% / contain no-repeat; }
 :root[data-theme='dark'] .wings.is-still { background-image: url('/wings-dark.webp'); }
 
-header, main { position: relative; display: flex; justify-content: space-between; }
-header { align-items: center; }
+/* The masthead sits at the top of the page for both views, and scrolls away with the essay. */
+.masthead { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: clamp(20px, 2.8vw, 36px); }
+main { position: relative; display: flex; justify-content: space-between; }
 main { flex-wrap: wrap; align-items: flex-end; gap: 32px 48px; }
 
 .wordmark { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; }
@@ -96,6 +103,20 @@ h1 { margin: 0; font-size: clamp(31px, 3.6vw, 46px); font-weight: 400; line-heig
 .signup[data-state='joined'] .signup-status { position: static; margin: 0; font-size: inherit; outline: 0; }
 @keyframes appear { from { opacity: 0; transform: translateY(4px); } }
 
+.reading { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.essay { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: clamp(136px, 21vh, 200px) 20px clamp(96px, 16vh, 176px); font-size: 17px; line-height: 1.55; }
+.essay header { margin-bottom: clamp(40px, 7vh, 64px); }
+.essay :is(h1, h2) { margin: 0; font-size: clamp(28px, 2.8vw, 36px); font-weight: 400; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+.essay p { margin: 0 0 1.45em; text-wrap: pretty; }
+.essay header p { margin: 20px 0 0; font-size: 15px; opacity: 0.7; }
+.essay > p:last-child { margin: 0; }
+.essay a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 clamp(20px, 2.8vw, 36px) clamp(12px, 1.6vw, 20px); font-size: 13px; }
+footer svg { grid-column: 2; width: 22px; height: 22px; }
+footer a { justify-self: end; padding: 12px 0; opacity: 0.7; transition: opacity 0.25s ease; }
+footer a:hover { opacity: 1; }
+
 /* iPhones zoom the whole page when a field with smaller text is tapped. */
 @media (pointer: coarse) { .signup-form input { font-size: 16px; } }
 
@@ -103,7 +124,9 @@ h1 { margin: 0; font-size: clamp(31px, 3.6vw, 46px); font-weight: 400; line-heig
 :root:not([data-theme]) :is(.theme-toggle, .signup-open) { display: none; }
 :root:not([data-theme]) .signup { width: 240px; }
 :root:not([data-theme]) .signup .signup-form { opacity: 1; visibility: visible; }
+:root:not([data-theme]) .signup .signup-form::after { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   :root, *, ::before, ::after { transition: none !important; animation: none !important; }
 }
