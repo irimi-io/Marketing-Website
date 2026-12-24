@@ -1,0 +1,109 @@
+@font-face {
+  font-family: 'STIX Two Text';
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/stix-two-text-latin.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#EFECFF, #251A5E);
+  --ink: light-dark(#251A5E, #F4F1FF);
+  --mark-strong: light-dark(#4B36B8, #D9D2FF);
+  --mark-soft: light-dark(#9C8BEE, #FFB38F);
+  --glide: 0.45s cubic-bezier(0.22, 0.8, 0.24, 1);
+  transition: --ground 0.6s ease, --ink 0.6s ease, --mark-strong 0.6s ease, --mark-soft 0.6s ease;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+/* Registered as colours so that a change of theme fades instead of snapping. */
+@property --ground { syntax: '<color>'; inherits: true; initial-value: #EFECFF; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #251A5E; }
+@property --mark-strong { syntax: '<color>'; inherits: true; initial-value: #4B36B8; }
+@property --mark-soft { syntax: '<color>'; inherits: true; initial-value: #9C8BEE; }
+
+* { box-sizing: border-box; }
+
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  min-height: max(100svh, 560px);
+  margin: 0;
+  padding: clamp(20px, 2.8vw, 36px);
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 20px/1.4 'STIX Two Text', 'Times New Roman', serif;
+}
+
+a, button { color: inherit; font: inherit; }
+a { text-decoration: none; }
+button { padding: 0; border: 0; background: none; cursor: pointer; }
+.actions > a, .signup-open { text-decoration: underline transparent; text-underline-offset: 4px; transition: text-decoration-color 0.25s ease; }
+.actions > a:hover, .signup-open:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.wings { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wings.is-still { background: url('/wings-light.webp') center 35% / contain no-repeat; }
+:root[data-theme='dark'] .wings.is-still { background-image: url('/wings-dark.webp'); }
+
+header, main { position: relative; display: flex; justify-content: space-between; }
+header { align-items: center; }
+main { flex-wrap: wrap; align-items: flex-end; gap: 32px 48px; }
+
+.wordmark { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; }
+.wordmark svg { width: 32px; height: 32px; }
+.strong { fill: var(--mark-strong); }
+.soft { fill: var(--mark-soft); }
+
+.theme-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -10px -6px 0; }
+.theme-toggle svg, .signup-form svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle svg { grid-area: 1 / 1; transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.22, 0.8, 0.24, 1); }
+:root[data-theme='light'] .sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+:root[data-theme='dark'] .moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
+
+h1 { margin: 0; font-size: clamp(31px, 3.6vw, 46px); font-weight: 400; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+.pitch p { margin: 10px 0 0; font-size: 17px; text-wrap: balance; }
+
+.actions { display: flex; align-items: center; gap: 24px; max-width: 100%; height: 44px; font-size: 15px; }
+.actions > a { flex: none; padding: 10px 0; }
+
+/* The link and the form share one box. Opening it widens the box while one fades into the other. */
+.signup { position: relative; flex: 0 1 auto; min-width: 0; width: var(--link-width, auto); height: 44px; transition: width var(--glide); }
+.signup.is-open { width: 240px; }
+.signup-open { height: 44px; white-space: nowrap; }
+.signup-form { position: absolute; inset: 0; display: flex; }
+.signup-form::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: currentColor; transform-origin: left; transition: transform var(--glide); }
+.signup-open, .signup-form { transition: opacity 0.3s ease, visibility 0.3s, text-decoration-color 0.25s ease; }
+.signup.is-open .signup-open, .signup:not(.is-open) .signup-form { opacity: 0; visibility: hidden; }
+.signup.is-open .signup-form { transition: opacity 0.35s ease 0.08s, visibility 0s; }
+.signup:not(.is-open) .signup-form::after { transform: scaleX(0); }
+
+.signup-form input { flex: 1; min-width: 0; height: 43px; padding: 0; border: 0; border-radius: 0; outline: 0; background: none; color: inherit; font: inherit; }
+.signup-form input::placeholder { color: inherit; opacity: 0.75; }
+.signup-form button { flex: none; display: grid; place-items: center end; width: 44px; height: 43px; }
+.signup-form svg { transition: transform var(--glide), opacity 0.3s ease; }
+.signup-form button:hover svg { transform: translateX(3px); }
+.signup-form[aria-busy='true'] svg { opacity: 0.4; transform: translateX(6px); }
+
+.signup-status { position: absolute; top: 100%; left: 0; margin: 4px 0 0; font-size: 13px; line-height: 1.3; }
+.signup-status:not(:empty) { animation: appear 0.4s ease; }
+.signup[data-state='joined'] { width: max-content; height: auto; }
+.signup[data-state='joined'] :is(.signup-form, .signup-open) { display: none; }
+.signup[data-state='joined'] .signup-status { position: static; margin: 0; font-size: inherit; outline: 0; }
+@keyframes appear { from { opacity: 0; transform: translateY(4px); } }
+
+/* iPhones zoom the whole page when a field with smaller text is tapped. */
+@media (pointer: coarse) { .signup-form input { font-size: 16px; } }
+
+/* Without JavaScript there is nothing to open or toggle, so the plain form shows. */
+:root:not([data-theme]) :is(.theme-toggle, .signup-open) { display: none; }
+:root:not([data-theme]) .signup { width: 240px; }
+:root:not([data-theme]) .signup .signup-form { opacity: 1; visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root, *, ::before, ::after { transition: none !important; animation: none !important; }
+}

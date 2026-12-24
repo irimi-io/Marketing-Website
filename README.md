@@ -1,7 +1,11 @@
 # irimi.io
 
-The marketing site for [irimi](https://github.com/irimi-io/Irimi): static HTML, CSS and a little
-JavaScript in `site/`, with no build step.
+The Irimi Labs homepage: static HTML, CSS and a little JavaScript in `site/`, with no build step.
+The page for [irimi](https://github.com/irimi-io/Irimi), the agent replay tool, is at `/replay/`.
+
+The homepage follows the browser's light or dark setting until a visitor uses the toggle
+(`site/scripts/theme.js`). Its wings are drawn with WebGL (`site/scripts/wings.js`); where that is
+not available, `wings-light.webp` or `wings-dark.webp` shows instead.
 
 ## Run it locally
 
@@ -48,7 +52,9 @@ script is `sheet/Code.gs`.
 3. **Deploy → New deployment**, type **Web app**, execute as **Me**, access **Anyone**. Authorize
    when asked.
 4. Copy the web app URL (it ends in `/exec`) into the `action` attribute of the form in
-   `site/index.html`.
+   `site/index.html`, `site/replay/index.html` and `site/launch/index.html`.
+
+Homepage signups are recorded with the `ref` code `labs`, unless the visitor's link had its own.
 
 To change the script later, use **Deploy → Manage deployments → Edit → New version**, which keeps the
 same URL.
