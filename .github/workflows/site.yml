@@ -62,6 +62,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Add SETUP.md from the irimi repository as /setup.md
         run: curl --fail --silent --show-error --location --output site/setup.md "$SETUP_GUIDE_URL"
+      - name: Give styles and scripts a new address, so a browser never pairs a new page with old copies
+        run: |
+          find site -name '*.html' -exec perl -pi -e \
+            's{((?:href|src)="/[^"?]+\.(?:css|js))"}{$1?v=$ENV{GITHUB_SHA}"}g' {} +
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site
